@@ -7,9 +7,12 @@ public sealed record PoEApiConfig(
     [property: JsonPropertyName("sessionId")] string SessionId,
     [property: JsonPropertyName("cfClearance")] string CfClearance,
     [property: JsonPropertyName("userAgent")] string UserAgent,
-    [property: JsonPropertyName("league")] string League
+    [property: JsonPropertyName("league")] string League,
+    [property: JsonPropertyName("maxFiltersPerSearch")] int? MaxFiltersPerSearch = null
 )
 {
+    public int ActualMaxFiltersPerSearch => MaxFiltersPerSearch ?? 150;
+
     private const string ConfigPath = "appsettings.json";
 
     public static async Task<PoEApiConfig> LoadAsync()

@@ -21,4 +21,9 @@ public interface IPoEApiClient : IDisposable
         CancellationToken cancellationToken = default);
 
     string GetSearchUrl(string searchId);
+
+    Task<bool> DownloadStatsFileAsync(
+        GameVersion version,
+        string outputPath,
+        CancellationToken cancellationToken = default);
 }

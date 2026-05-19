@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using System.Text.RegularExpressions;
 using ItemPrices.Core;
 using ItemPrices.Items;
 using ItemPrices.QueryBuilder;
@@ -347,23 +349,34 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
             .ToList();
     }
 
+    private static readonly ConcurrentDictionary<string, Regex> RegexCache = new();
+
+    private static Regex GetOrCreateRegex(string pattern)
+    {
+        return RegexCache.GetOrAdd(pattern, p =>
+        {
+            var normalized = Normalize(p);
+            var escaped = Regex.Escape(normalized);
+            // Replace \+# and -\# with \# so the sign is optional/absorbed in the number regex
+            var handledSigns = escaped
+                .Replace("\\+\\#", "\\#")
+                .Replace("\\-\\#", "\\#")
+                .Replace("+\\#", "\\#")
+                .Replace("-\\#", "\\#")
+                .Replace("\\+#", "#")
+                .Replace("\\-#", "#");
+            var regexStr = "^" + handledSigns.Replace("\\#", "(-?\\+?\\d+(?:\\.\\d+)?)").Replace("#", "(-?\\+?\\d+(?:\\.\\d+)?)") + "$";
+            return new Regex(regexStr, RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        });
+    }
+
     /// <summary>
     /// Matches a PoE stat pattern (with #) against an actual mod string from an item.
     /// </summary>
-    private static bool MatchMod(string pattern, string mod)
+    internal static bool MatchMod(string pattern, string normalizedMod)
     {
-        var parts = pattern.Split('#', StringSplitOptions.RemoveEmptyEntries);
-        var lastIndex = 0;
-        foreach (var part in parts)
-        {
-            var cleanPart = Normalize(part);
-            if (string.IsNullOrEmpty(cleanPart)) continue;
-
-            var foundIndex = mod.IndexOf(cleanPart, lastIndex, StringComparison.OrdinalIgnoreCase);
-            if (foundIndex == -1) return false;
-            lastIndex = foundIndex + cleanPart.Length;
-        }
-        return true;
+        var regex = GetOrCreateRegex(pattern);
+        return regex.IsMatch(normalizedMod);
     }
 
     /// <summary>

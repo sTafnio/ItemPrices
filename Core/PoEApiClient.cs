@@ -119,8 +119,7 @@ public sealed class PoEApiClient : IPoEApiClient
 
         if (!response.IsSuccessStatusCode)
         {
-            var error = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-            Console.WriteLine($"[ERROR] Search failed: {response.StatusCode} - {error}");
+            await HandleApiErrorAsync(response, "Search", cancellationToken).ConfigureAwait(false);
             return (null, []);
         }
 
@@ -148,8 +147,7 @@ public sealed class PoEApiClient : IPoEApiClient
 
         if (!response.IsSuccessStatusCode)
         {
-            var error = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-            Console.WriteLine($"[ERROR] Fetch failed: {response.StatusCode} - {error}");
+            await HandleApiErrorAsync(response, "Fetch", cancellationToken).ConfigureAwait(false);
             return null;
         }
 
@@ -161,6 +159,85 @@ public sealed class PoEApiClient : IPoEApiClient
     /// </summary>
     public string GetSearchUrl(string searchId) =>
         $"https://www.pathofexile.com/{TradeUrl}/{_config.League}/{searchId}";
+
+    private static async Task HandleApiErrorAsync(HttpResponseMessage response, string actionName, CancellationToken cancellationToken)
+    {
+        var error = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+        Console.WriteLine($"[ERROR] {actionName} failed: {response.StatusCode} - {error}");
+
+        switch (response.StatusCode)
+        {
+            case HttpStatusCode.Unauthorized:
+                Console.WriteLine("\n[TROUBLESHOOTING] HTTP 401 (Unauthorized) detected.");
+                Console.WriteLine("Your 'POESESSID' cookie is invalid or expired. To fix this:");
+                Console.WriteLine("  1. Log into your account on the official pathofexile.com website in a browser.");
+                Console.WriteLine("  2. Open Developer Tools (F12) -> Application/Storage tab -> Cookies.");
+                Console.WriteLine("  3. Find the cookie named 'POESESSID' and copy its Value.");
+                Console.WriteLine("  4. Paste this value into the 'sessionId' field in 'appsettings.json'.\n");
+                break;
+            case HttpStatusCode.Forbidden:
+                Console.WriteLine("\n[TROUBLESHOOTING] HTTP 403 (Forbidden) detected.");
+                Console.WriteLine("The request was blocked by Cloudflare. To fix this:");
+                Console.WriteLine("  1. Ensure that the 'userAgent' string in 'appsettings.json' matches your browser's exact User-Agent header.");
+                Console.WriteLine("  2. Verify that your 'cf_clearance' cookie is copied accurately and has not expired.");
+                Console.WriteLine("  3. If issues persist, refresh your browser tab on the official Path of Exile Trade site to renew the clearance cookie.\n");
+                break;
+            case HttpStatusCode.BadRequest:
+                Console.WriteLine("\n[TROUBLESHOOTING] HTTP 400 (Bad Request) detected.");
+                Console.WriteLine("This usually means the search query was rejected. Common causes:");
+                Console.WriteLine("  - The league name specified in 'appsettings.json' is incorrect (case-sensitive) or has ended.");
+                Console.WriteLine("  - The search query exceeded the maximum allowed number of stat filters (usually 100 on standard endpoints).");
+                Console.WriteLine("  - The API structure has changed or some stat pattern mapped to an invalid state.\n");
+                break;
+            case HttpStatusCode.TooManyRequests:
+                Console.WriteLine("\n[TROUBLESHOOTING] HTTP 429 (Too Many Requests) detected.");
+                Console.WriteLine("You have triggered the rate limit too many times. The tool's built-in RateLimiter");
+                Console.WriteLine("will attempt to recover, but you should pause operations to let your IP address cool down.\n");
+                break;
+        }
+    }
+
+    public async Task<bool> DownloadStatsFileAsync(
+        GameVersion version,
+        string outputPath,
+        CancellationToken cancellationToken = default)
+    {
+        var url = version switch
+        {
+            GameVersion.Poe1 => "api/trade/data/stats",
+            GameVersion.Poe2 => "api/trade2/data/stats",
+            _ => throw new ArgumentOutOfRangeException(nameof(version))
+        };
+
+        Console.WriteLine($"[INFO] Requesting trade stats data for {version} from PoE website...");
+
+        try
+        {
+            var response = await _client.GetAsync(url, cancellationToken).ConfigureAwait(false);
+            if (!response.IsSuccessStatusCode)
+            {
+                await HandleApiErrorAsync(response, $"Download stats ({version})", cancellationToken).ConfigureAwait(false);
+                return false;
+            }
+
+            var content = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+
+            if (string.IsNullOrWhiteSpace(content) || (!content.TrimStart().StartsWith('[') && !content.TrimStart().StartsWith('{')))
+            {
+                Console.WriteLine($"[ERROR] Received invalid stats data from API (HTML or empty string). Verification failed.");
+                return false;
+            }
+
+            await File.WriteAllTextAsync(outputPath, content, cancellationToken).ConfigureAwait(false);
+            Console.WriteLine($"[SUCCESS] Saved {version} stats to {outputPath} ({content.Length:N0} bytes)");
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[ERROR] Failed to download stats for {version}: {ex.Message}");
+            return false;
+        }
+    }
 
     public void Dispose() => _client.Dispose();
 }
