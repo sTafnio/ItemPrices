@@ -1,0 +1,249 @@
+{
+  "name": "Impossible Escape",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_2422708892|54307",
+      "text": "Passive Skills in Radius of Acrobatics can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|41970",
+      "text": "Passive Skills in Radius of Ancestral Bond can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|54922",
+      "text": "Passive Skills in Radius of Arrow Dancing can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|21210",
+      "text": "Passive Skills in Radius of Arsenal of Vengeance can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|44941",
+      "text": "Passive Skills in Radius of Avatar of Fire can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|12128",
+      "text": "Passive Skills in Radius of Bitter Frost can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|57279",
+      "text": "Passive Skills in Radius of Blood Magic can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|13019",
+      "text": "Passive Skills in Radius of Bloodsoaked Blade can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|23090",
+      "text": "Passive Skills in Radius of Call to Arms can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|11455",
+      "text": "Passive Skills in Radius of Chaos Inoculation can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|23540",
+      "text": "Passive Skills in Radius of Conduit can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|17818",
+      "text": "Passive Skills in Radius of Crimson Dance can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|58556",
+      "text": "Passive Skills in Radius of Divine Shield can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|56075",
+      "text": "Passive Skills in Radius of Eldritch Battery can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|39085",
+      "text": "Passive Skills in Radius of Elemental Equilibrium can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|22088",
+      "text": "Passive Skills in Radius of Elemental Overload can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|21650",
+      "text": "Passive Skills in Radius of Eternal Youth can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|35255",
+      "text": "Passive Skills in Radius of Ghost Dance can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|24426",
+      "text": "Passive Skills in Radius of Ghost Reaver can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|39713",
+      "text": "Passive Skills in Radius of Glancing Blows can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|43988",
+      "text": "Passive Skills in Radius of Hex Master can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|24720",
+      "text": "Passive Skills in Radius of Imbalanced Guard can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|12926",
+      "text": "Passive Skills in Radius of Iron Grip can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|10661",
+      "text": "Passive Skills in Radius of Iron Reflexes can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|50288",
+      "text": "Passive Skills in Radius of Iron Will can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|62791",
+      "text": "Passive Skills in Radius of Lethe Shade can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|56116",
+      "text": "Passive Skills in Radius of Magebane can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|34098",
+      "text": "Passive Skills in Radius of Mind Over Matter can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|18663",
+      "text": "Passive Skills in Radius of Minion Instability can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|45175",
+      "text": "Passive Skills in Radius of Necromantic Aegis can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|31703",
+      "text": "Passive Skills in Radius of Pain Attunement can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|23407",
+      "text": "Passive Skills in Radius of Perfect Agony can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|42178",
+      "text": "Passive Skills in Radius of Point Blank can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|63620",
+      "text": "Passive Skills in Radius of Precise Technique can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|31961",
+      "text": "Passive Skills in Radius of Resolute Technique can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|40351",
+      "text": "Passive Skills in Radius of Roiling Tempest can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|42343",
+      "text": "Passive Skills in Radius of Runebinder can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|60247",
+      "text": "Passive Skills in Radius of Solipsism can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|49639",
+      "text": "Passive Skills in Radius of Supreme Ego can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|19732",
+      "text": "Passive Skills in Radius of The Agnostic can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|57257",
+      "text": "Passive Skills in Radius of The Impaler can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|40907",
+      "text": "Passive Skills in Radius of Unwavering Stance can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|10808",
+      "text": "Passive Skills in Radius of Vaal Pact can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|50679",
+      "text": "Passive Skills in Radius of Versatile Combatant can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|63903",
+      "text": "Passive Skills in Radius of Voracious Flame can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|23950",
+      "text": "Passive Skills in Radius of Wicked Ward can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|11239",
+      "text": "Passive Skills in Radius of Wind Dancer can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|63425",
+      "text": "Passive Skills in Radius of Zealot's Oath can be Allocated without being connected to your tree Passage",
+      "enumerateOptions": false
+    }
+  ]
+}

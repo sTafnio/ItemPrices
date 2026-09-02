@@ -1,0 +1,25 @@
+{
+  "name": "Unseen Hue",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique",
+    "corrupted": false
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_2324756482",
+      "text": "Hits with Prismatic Skills always Scorch",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2034210174",
+      "text": "Hits with Prismatic Skills always inflict Brittle",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2355907154",
+      "text": "Hits with Prismatic Skills always Sap",
+      "enumerateOptions": false
+    }
+  ]
+}

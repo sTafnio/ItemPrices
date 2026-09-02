@@ -1,0 +1,445 @@
+{
+  "name": "Watcher's Eye",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique",
+    "corrupted": false
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_1873457881",
+      "text": "#% additional Physical Damage Reduction while affected by Determination",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3692646597",
+      "text": "+#% Chance to Block Attack Damage while affected by Determination",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3207781478",
+      "text": "Unaffected by Vulnerability while affected by Determination",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_68410701",
+      "text": "You take #% reduced Extra Damage from Critical Strikes while affected by Determination",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2255585376",
+      "text": "#% of Physical Damage from your Hits cannot be Reflected while affected by Determination",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3742808908",
+      "text": "+# to Armour while affected by Determination",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_969576725",
+      "text": "+#% chance to Evade Attack Hits while affected by Grace",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4071658793",
+      "text": "+#% chance to Suppress Spell Damage while affected by Grace",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2365917222",
+      "text": "Unaffected by Enfeeble while affected by Grace",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3329402420",
+      "text": "#% increased Movement Speed while affected by Grace",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2548097895",
+      "text": "#% chance to Blind Enemies which Hit you while affected by Grace",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_991194404",
+      "text": "Regenerate #% of Energy Shield per Second while affected by Discipline",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1313498929",
+      "text": "+#% Chance to Block Spell Damage while affected by Discipline",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1016185292",
+      "text": "#% faster start of Energy Shield Recharge while affected by Discipline",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3765507527",
+      "text": "Gain # Energy Shield per Enemy Hit while affected by Discipline",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_80470845",
+      "text": "#% increased Energy Shield Recovery Rate while affected by Discipline",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1077131949",
+      "text": "Damage Penetrates #% Lightning Resistance while affected by Wrath",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_121436064",
+      "text": "#% of Lightning Damage is Leeched as Energy Shield while affected by Wrath",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2255914633",
+      "text": "Gain #% of Physical Damage as Extra Lightning Damage while affected by Wrath",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2106756686",
+      "text": "#% of Physical Damage Converted to Lightning Damage while affected by Wrath",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_418293304",
+      "text": "#% increased Lightning Damage while affected by Wrath",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3357049845",
+      "text": "#% increased Critical Strike Chance while affected by Wrath",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3111519953",
+      "text": "Damage Penetrates #% Fire Resistance while affected by Anger",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2312747856",
+      "text": "#% of Fire Damage Leeched as Life while affected by Anger",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4245204226",
+      "text": "Gain #% of Physical Damage as Extra Fire Damage while affected by Anger",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3624529132",
+      "text": "#% of Physical Damage Converted to Fire Damage while affected by Anger",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3337107517",
+      "text": "#% increased Fire Damage while affected by Anger",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3627458291",
+      "text": "+#% to Critical Strike Multiplier while affected by Anger",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1222888897",
+      "text": "Damage Penetrates #% Cold Resistance while affected by Hatred",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2753985507",
+      "text": "+#% to Critical Strike Chance while affected by Hatred",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2643562209",
+      "text": "Adds # to # Cold Damage while affected by Hatred",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_664849247",
+      "text": "#% of Physical Damage Converted to Cold Damage while affected by Hatred",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1413864591",
+      "text": "#% increased Cold Damage while affected by Hatred",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3656959867",
+      "text": "#% of Damage leeched as Life while affected by Vitality",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1165583295",
+      "text": "Regenerate #% of Life per second while affected by Vitality",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2690790844",
+      "text": "#% increased Life Recovery Rate while affected by Vitality",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4259701244",
+      "text": "Gain # Life per Enemy Hit while affected by Vitality",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_362838683",
+      "text": "#% increased Life Recovery from Flasks while affected by Vitality",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1853636813",
+      "text": "Non-Channelling Skills have +# to Total Mana Cost while affected by Clarity",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2383304564",
+      "text": "#% of Damage taken from Mana before Life while affected by Clarity",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1699077932",
+      "text": "#% chance to Recover 10% of Mana when you use a Skill while affected by Clarity",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2831391506",
+      "text": "Gain #% of Maximum Mana as Extra Maximum Energy Shield while affected by Clarity",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_556659145",
+      "text": "#% increased Mana Recovery Rate while affected by Clarity",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_380220671",
+      "text": "#% of Damage taken while affected by Clarity Recouped as Mana",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1424006185",
+      "text": "You gain Onslaught for # seconds on Kill while affected by Haste",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1346311588",
+      "text": "You have Phasing while affected by Haste",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2806391472",
+      "text": "Unaffected by Temporal Chains while affected by Haste",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_207635700",
+      "text": "Debuffs on you expire #% faster while affected by Haste",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3332055899",
+      "text": "#% increased Cooldown Recovery Rate of Movement Skills used while affected by Haste",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_371612541",
+      "text": "Immune to Ignite while affected by Purity of Fire",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3308185931",
+      "text": "Unaffected by Burning Ground while affected by Purity of Fire",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1173690938",
+      "text": "Unaffected by Flammability while affected by Purity of Fire",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1723738042",
+      "text": "#% of Cold and Lightning Damage taken as Fire Damage while affected by Purity of Fire",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2720072724",
+      "text": "Immune to Freeze while affected by Purity of Ice",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2647344903",
+      "text": "Unaffected by Chilled Ground while affected by Purity of Ice",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4012281889",
+      "text": "Unaffected by Frostbite while affected by Purity of Ice",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2189467271",
+      "text": "#% of Fire and Lightning Damage taken as Cold Damage while affected by Purity of Ice",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_281949611",
+      "text": "Immune to Shock while affected by Purity of Lightning",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2567659895",
+      "text": "Unaffected by Shocked Ground while affected by Purity of Lightning",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1567542124",
+      "text": "Unaffected by Conductivity while affected by Purity of Lightning",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3953667743",
+      "text": "#% of Fire and Cold Damage taken as Lightning Damage while\naffected by Purity of Lightning",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3223142064",
+      "text": "Unaffected by Elemental Weakness while affected by Purity of Elements",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1574578643",
+      "text": "#% of Elemental Damage from your Hits cannot be Reflected while affected by Purity of Elements",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1138813382",
+      "text": "+#% to Chaos Resistance while affected by Purity of Elements",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3234824465",
+      "text": "+#% to all maximum Elemental Resistances while affected by Purity of Elements",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1817023621",
+      "text": "+#% to Critical Strike Multiplier while affected by Precision",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2048747572",
+      "text": "#% increased Attack Damage while affected by Precision",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3772841281",
+      "text": "Gain a Flask Charge when you deal a Critical Strike while affected by Precision",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3375743050",
+      "text": "#% increased Attack Speed while affected by Precision",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1653848515",
+      "text": "Cannot be Blinded while affected by Precision",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3371719014",
+      "text": "#% chance to deal Double Damage while using Pride",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3772848194",
+      "text": "Your Hits Intimidate Enemies for 4 seconds while you are using Pride",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_576528026",
+      "text": "#% increased Physical Damage while using Pride",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4173751044",
+      "text": "#% chance to Impale Enemies on Hit with Attacks while using Pride",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1011863394",
+      "text": "Impales you inflict last # additional Hits while using Pride",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3643449791",
+      "text": "#% increased Recovery rate of Life and Energy Shield while affected by Malevolence",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_34059570",
+      "text": "Unaffected by Poison while affected by Malevolence",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4104891138",
+      "text": "Unaffected by Bleeding while affected by Malevolence",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3468843137",
+      "text": "Damaging Ailments you inflict deal Damage #% faster while affected by Malevolence",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2736708072",
+      "text": "+#% to Damage over Time Multiplier while affected by Malevolence",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2091518682",
+      "text": "Critical Strikes Penetrate #% of Enemy Elemental Resistances while affected by Zealotry",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2444534954",
+      "text": "#% increased Cast Speed while affected by Zealotry",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2163419452",
+      "text": "Effects of Consecrated Ground you create while affected by Zealotry Linger for # seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2434030180",
+      "text": "Consecrated Ground you create while affected by Zealotry causes enemies to take #% increased Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1919069577",
+      "text": "Gain Arcane Surge for 4 seconds when you create Consecrated Ground while affected by Zealotry",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2731416566",
+      "text": "#% increased Maximum total Energy Shield Recovery per second from Leech while affected by Zealotry",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_214835567",
+      "text": "#% increased Critical Strike Chance against Enemies on Consecrated Ground while affected by Zealotry",
+      "enumerateOptions": false
+    }
+  ]
+}

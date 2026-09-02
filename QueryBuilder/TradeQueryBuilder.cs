@@ -15,7 +15,10 @@ public sealed class TradeQueryBuilder
     private string _sortOrder = "asc";
     private string _statGroupType = "count";
     private int _statGroupMinCount = 1;
+    private ImmutableList<StatGroup> _statGroups = [];
     private Items.GameVersion _version = Items.GameVersion.Poe1;
+    private string? _name;
+    private string? _type;
 
     public TradeQueryBuilder WithStatus(string status)
     {
@@ -56,6 +59,27 @@ public sealed class TradeQueryBuilder
     public TradeQueryBuilder NotCorrupted() => Corrupted(false);
     public TradeQueryBuilder OnlyCorrupted() => Corrupted(true);
 
+    public TradeQueryBuilder Mutated(bool? value)
+    {
+        _constraints = _constraints with { Mutated = value };
+        return this;
+    }
+
+    public TradeQueryBuilder OnlyFoulborn() => Mutated(true);
+    public TradeQueryBuilder NotFoulborn() => Mutated(false);
+
+    public TradeQueryBuilder WithName(string? name)
+    {
+        _name = name;
+        return this;
+    }
+
+    public TradeQueryBuilder WithType(string? type)
+    {
+        _type = type;
+        return this;
+    }
+
     public TradeQueryBuilder WithRarity(Rarity rarity)
     {
         _constraints = _constraints with { Rarity = rarity };
@@ -79,6 +103,27 @@ public sealed class TradeQueryBuilder
         return this;
     }
 
+    public TradeQueryBuilder AddStatGroup(StatGroup group)
+    {
+        _statGroups = _statGroups.Add(group);
+        return this;
+    }
+
+    /// <summary>
+    /// Add a "not" group excluding the given stat IDs — the item must carry none of them. Used to
+    /// isolate one Foulborn variant from siblings that share a mod. No-op when the set is empty.
+    /// </summary>
+    public TradeQueryBuilder ExcludeStats(IEnumerable<string> statIds)
+    {
+        var filters = statIds
+            .Where(id => !string.IsNullOrWhiteSpace(id))
+            .Distinct()
+            .Select(StatFilter.Simple)
+            .ToList();
+
+        return filters.Count > 0 ? AddStatGroup(StatGroup.Not(filters)) : this;
+    }
+
     public TradeQueryBuilder WithVersion(Items.GameVersion version)
     {
         _version = version;
@@ -90,10 +135,13 @@ public sealed class TradeQueryBuilder
         Status = _status,
         StatFilters = _statFilters,
         Constraints = _constraints,
+        Name = _name,
+        Type = _type,
         SortField = _sortField,
         SortOrder = _sortOrder,
         StatGroupType = _statGroupType,
         StatGroupMinCount = _statGroupMinCount,
+        StatGroups = _statGroups,
         Version = _version
     };
 

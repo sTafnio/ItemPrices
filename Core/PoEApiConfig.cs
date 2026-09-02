@@ -13,16 +13,19 @@ public sealed record PoEApiConfig(
 {
     public int ActualMaxFiltersPerSearch => MaxFiltersPerSearch ?? 150;
 
-    private const string ConfigPath = "appsettings.json";
+    private const string ConfigFileName = "appsettings.json";
 
     public static async Task<PoEApiConfig> LoadAsync()
     {
-        if (!File.Exists(ConfigPath))
+        var path = AppPaths.FindExisting(ConfigFileName);
+        if (path is null)
         {
-            throw new FileNotFoundException($"Configuration file '{ConfigPath}' not found.");
+            throw new FileNotFoundException(
+                $"Configuration file '{ConfigFileName}' not found. " +
+                "Copy 'appsettings.example.json' to 'appsettings.json' and fill in your session values.");
         }
 
-        await using var stream = File.OpenRead(ConfigPath);
+        await using var stream = File.OpenRead(path);
         var config = await JsonSerializer.DeserializeAsync<PoEApiConfig>(stream);
 
         return config ?? throw new InvalidOperationException("Failed to deserialize configuration.");

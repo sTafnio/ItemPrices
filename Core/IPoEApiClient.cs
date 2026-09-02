@@ -15,7 +15,7 @@ public interface IPoEApiClient : IDisposable
         string queryJson,
         CancellationToken cancellationToken = default);
 
-    Task<FetchResponse?> FetchItemsAsync(
+    Task<FetchResult> FetchItemsAsync(
         IEnumerable<string> itemIds,
         string searchId,
         CancellationToken cancellationToken = default);

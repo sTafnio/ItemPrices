@@ -363,3 +363,12 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Local app configuration holding session secrets (POESESSID / cf_clearance).
+# Tracked template lives in appsettings.example.json instead.
+appsettings.json
+appsettings.*.local.json
+
+# Trade stat templates downloaded at runtime (menu option 4); large + regenerable.
+stats-poe1.json
+stats-poe2.json

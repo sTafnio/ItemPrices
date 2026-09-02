@@ -1,0 +1,280 @@
+{
+  "name": "Bound By Destiny",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique",
+    "corrupted": false
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_2440345251",
+      "text": "#% increased maximum Mana if 2 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_430973012",
+      "text": "#% increased Cooldown Recovery Rate if 2 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1250221293",
+      "text": "#% of Elemental Damage Leeched as Energy Shield if 2 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_370215510",
+      "text": "#% increased maximum Life if 2 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_282325999",
+      "text": "Nearby Enemies are Unnerved if 2 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2589667827",
+      "text": "#% of Physical Damage Leeched as Energy Shield if 2 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_621302497",
+      "text": "Unaffected by Ignite if 2 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1142276332",
+      "text": "Nearby Enemies are Intimidated if 2 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2003094183",
+      "text": "#% increased Strength if 2 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3910756536",
+      "text": "Unaffected by Chill if 2 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3844045281",
+      "text": "Nearby Enemies are Blinded if 2 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2543696990",
+      "text": "#% increased Dexterity if 2 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1060931694",
+      "text": "Unaffected by Shock if 2 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4172727064",
+      "text": "Consecrated Ground around you while stationary if 2 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2531873276",
+      "text": "#% increased Intelligence if 2 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3525542360",
+      "text": "Unaffected by Poison if 2 Hunter Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3417925939",
+      "text": "Every 4 seconds, Regenerate #% of Life over one second if 2 Hunter Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2813428845",
+      "text": "Projectiles Pierce # additional Targets if 2 Hunter Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4216579611",
+      "text": "+#% to Spell Critical Strike Chance if 4 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1737470038",
+      "text": "+#% to maximum Chance to Block Spell Damage if 4 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3797685329",
+      "text": "Cannot take Reflected Elemental Damage if 4 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1481800004",
+      "text": "Attacks have +#% to Critical Strike Chance if 4 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2662252183",
+      "text": "+#% to maximum Chance to Block Attack Damage if 4 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_609019022",
+      "text": "Cannot take Reflected Physical Damage if 4 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1417125941",
+      "text": "+#% to maximum Fire Resistance if 4 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3003230483",
+      "text": "#% of Physical Damage taken as Fire Damage if 4 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4160015669",
+      "text": "Gain # Endurance Charge every second if you've been Hit Recently and\n4 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4123011890",
+      "text": "+#% to maximum Cold Resistance if 4 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2351364973",
+      "text": "#% of Physical Damage taken as Cold Damage if 4 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1571123250",
+      "text": "#% chance to gain a Frenzy Charge on Hit if 4 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_901386819",
+      "text": "+#% to maximum Lightning Resistance if 4 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2006105838",
+      "text": "#% of Physical Damage taken as Lightning Damage if 4 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4060882278",
+      "text": "#% chance to gain a Power Charge on Hit if 4 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1065101352",
+      "text": "+#% to maximum Chaos Resistance if 4 Hunter Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2251969898",
+      "text": "#% of Elemental Damage taken as Chaos Damage if 4 Hunter Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_502694677",
+      "text": "#% increased Movement Speed if 4 Hunter Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1592303791",
+      "text": "+# to Level of all non-Exceptional Support Gems if 6 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_725571864",
+      "text": "Gain #% of Physical Damage as Extra Damage of each Element if\n6 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_15754647",
+      "text": "+#% to all maximum Elemental Resistances if 6 Shaper Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3564190077",
+      "text": "+# to Level of all Physical Skill Gems if 6 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3237046450",
+      "text": "#% increased Attributes if 6 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3183988184",
+      "text": "Cannot be Stunned if 6 Elder Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_355220397",
+      "text": "+# to Level of all Fire Skill Gems if 6 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2657325376",
+      "text": "+# to Maximum Endurance Charges if 6 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2239810203",
+      "text": "Melee Hits Fortify if 6 Warlord Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3496906750",
+      "text": "+# to Level of all Cold Skill Gems if 6 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1138578442",
+      "text": "+# to Maximum Frenzy Charges if 6 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3423343084",
+      "text": "Cannot be Frozen if 6 Redeemer Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1038851119",
+      "text": "+# to Level of all Lightning Skill Gems if 6 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1460122571",
+      "text": "+# to Maximum Power Charges if 6 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2588231083",
+      "text": "#% of Physical Damage Prevented Recently is Regenerated as Energy Shield Per Second if 6 Crusader Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_436225640",
+      "text": "+# to Level of all Chaos Skill Gems if 6 Hunter Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1397871191",
+      "text": "You can apply # additional Curses if 6 Hunter Items are Equipped",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3778002979",
+      "text": "Skills fire an additional Projectile if 6 Hunter Items are Equipped",
+      "enumerateOptions": false
+    }
+  ]
+}

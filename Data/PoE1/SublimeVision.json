@@ -1,0 +1,95 @@
+{
+  "name": "Sublime Vision",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique",
+    "corrupted": false
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_3348211884",
+      "text": "Aura Skills other than Hatred are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2010835448",
+      "text": "Aura Skills other than Clarity are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2185337019",
+      "text": "Aura Skills other than Anger are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3292388799",
+      "text": "Aura Skills other than Wrath are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_460973817",
+      "text": "Aura Skills other than Determination are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_110034065",
+      "text": "Aura Skills other than Vitality are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_374559518",
+      "text": "Aura Skills other than Zealotry are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2523986538",
+      "text": "Aura Skills other than Purity of Lightning are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3540033124",
+      "text": "Aura Skills other than Malevolence are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2800254163",
+      "text": "Aura Skills other than Precision are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2225434657",
+      "text": "Aura Skills other than Purity of Elements are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3970941380",
+      "text": "Aura Skills other than Pride are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3192291777",
+      "text": "Aura Skills other than Purity of Fire are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1747401945",
+      "text": "Aura Skills other than Grace are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2517644375",
+      "text": "Aura Skills other than Purity of Ice are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3067441492",
+      "text": "Aura Skills other than Haste are Disabled",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2204523353",
+      "text": "Aura Skills other than Discipline are Disabled",
+      "enumerateOptions": false
+    }
+  ]
+}

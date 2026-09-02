@@ -6,12 +6,11 @@ namespace ItemPrices.Items;
 public static class ItemRegistry
 {
     /// <summary>
-    /// Get all item configurations for a specific game version.
+    /// Get all item configurations for a specific game version (loaded from Data/{version}/*.json).
     /// </summary>
     public static ItemSearchConfig[] GetAll(GameVersion version) => version switch
     {
-        GameVersion.Poe1 => PoE1ItemRegistry.GetAll(),
-        GameVersion.Poe2 => PoE2ItemRegistry.GetAll(),
+        GameVersion.Poe1 or GameVersion.Poe2 => JsonItemRegistry.Load(version),
         _ => throw new ArgumentOutOfRangeException(nameof(version), version, "Unknown game version")
     };
 
@@ -19,5 +18,5 @@ public static class ItemRegistry
     /// Get all item configurations from all game versions.
     /// </summary>
     public static ItemSearchConfig[] GetAll() =>
-        [.. PoE1ItemRegistry.GetAll(), .. PoE2ItemRegistry.GetAll()];
+        [.. JsonItemRegistry.Load(GameVersion.Poe1), .. JsonItemRegistry.Load(GameVersion.Poe2)];
 }

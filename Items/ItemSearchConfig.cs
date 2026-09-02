@@ -9,7 +9,14 @@ public enum GameVersion { Poe1, Poe2 }
 /// </summary>
 public sealed record StatPattern
 {
-    /// <summary>Text pattern to resolve to a stat ID at runtime.</summary>
+    /// <summary>
+    /// Stable trade stat ID (e.g. "explicit.stat_40907696"). Preferred over <see cref="Text"/>:
+    /// stat IDs survive GGG's mod-text reworks, so they don't silently stop resolving.
+    /// If null, the ID is resolved from <see cref="Text"/> at runtime (legacy behavior).
+    /// </summary>
+    public string? StatId { get; init; }
+
+    /// <summary>Human-readable mod text. Used as a display label, and to resolve the ID when <see cref="StatId"/> is null.</summary>
     public required string Text { get; init; }
 
     /// <summary>Minimum value for the stat filter.</summary>

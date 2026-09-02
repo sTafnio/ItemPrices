@@ -35,16 +35,23 @@ public sealed class TradeStatsService : IDisposable
             return id;
         }
 
-        // Fallback for partial matches
-        var match = cache.PatternToId.FirstOrDefault(kv =>
-            kv.Key.Contains(normalizedInput, StringComparison.OrdinalIgnoreCase));
+        // Deterministic fallback for partial matches: of all stats whose canonical text contains
+        // the input, prefer the shortest (most specific), tie-broken by ordinal text. FirstOrDefault
+        // over a Dictionary has implementation-defined order and could bind to the wrong stat run-to-run.
+        var matches = cache.PatternToId
+            .Where(kv => kv.Key.Contains(normalizedInput, StringComparison.OrdinalIgnoreCase))
+            .OrderBy(kv => kv.Key.Length)
+            .ThenBy(kv => kv.Key, StringComparer.Ordinal)
+            .ToList();
 
-        if (match.Value is not null)
+        if (matches.Count == 0) return null;
+
+        if (matches.Count > 1)
         {
-            return match.Value;
+            Console.WriteLine($"  [WARN] Ambiguous stat resolution for '{textPattern}': {matches.Count} candidates, using '{matches[0].Key}'.");
         }
 
-        return null;
+        return matches[0].Value;
     }
 
     /// <summary>
@@ -64,6 +71,17 @@ public sealed class TradeStatsService : IDisposable
         }
 
         return results;
+    }
+
+    /// <summary>
+    /// Get the canonical (normalized) mod text for a stat ID, e.g. "You are Unaffected by Ignite ...".
+    /// This is what items actually render, so it's the reliable thing to match against — config
+    /// pattern text may be abbreviated and only good enough to resolve the ID.
+    /// </summary>
+    public async Task<string?> GetStatTextAsync(string statId)
+    {
+        var cache = await GetCacheAsync(_currentVersion);
+        return cache.IdToText.TryGetValue(statId, out var text) ? text : null;
     }
 
     /// <summary>
@@ -141,14 +159,11 @@ public sealed class TradeStatsService : IDisposable
             _ => throw new ArgumentOutOfRangeException(nameof(version))
         };
 
-        var path = Path.Combine(Directory.GetCurrentDirectory(), fileName);
-        if (!File.Exists(path))
+        var path = AppPaths.FindExisting(fileName);
+        if (path is null)
         {
             Console.WriteLine($"[WARNING] {fileName} not found.");
-            return new StatsCache(
-                new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
-                new Dictionary<string, IReadOnlyDictionary<int, string>>()
-            );
+            return EmptyCache();
         }
 
         try
@@ -159,14 +174,12 @@ public sealed class TradeStatsService : IDisposable
 
             if (data?.Result is null)
             {
-                return new StatsCache(
-                    new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
-                    new Dictionary<string, IReadOnlyDictionary<int, string>>()
-                );
+                return EmptyCache();
             }
 
             var patternMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var optionMap = new Dictionary<string, IReadOnlyDictionary<int, string>>();
+            var idToText = new Dictionary<string, string>(StringComparer.Ordinal);
 
             foreach (var group in data.Result)
             {
@@ -174,7 +187,9 @@ public sealed class TradeStatsService : IDisposable
                 {
                     if (!string.IsNullOrEmpty(entry.Text))
                     {
-                        patternMap.TryAdd(Normalize(entry.Text), entry.Id);
+                        var normalized = Normalize(entry.Text);
+                        patternMap.TryAdd(normalized, entry.Id);
+                        idToText.TryAdd(entry.Id, normalized);
                     }
 
                     if (entry.Option?.Options?.Count > 0)
@@ -186,15 +201,12 @@ public sealed class TradeStatsService : IDisposable
             }
 
             Console.WriteLine($"[INFO] Loaded {patternMap.Count} stats from {fileName}");
-            return new StatsCache(patternMap, optionMap);
+            return new StatsCache(patternMap, optionMap, idToText);
         }
         catch (Exception ex)
         {
             Console.WriteLine($"[ERROR] Failed to load {fileName}: {ex.Message}");
-            return new StatsCache(
-                new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
-                new Dictionary<string, IReadOnlyDictionary<int, string>>()
-            );
+            return EmptyCache();
         }
     }
 
@@ -209,7 +221,14 @@ public sealed class TradeStatsService : IDisposable
     /// </summary>
     private sealed record StatsCache(
         IReadOnlyDictionary<string, string> PatternToId,
-        IReadOnlyDictionary<string, IReadOnlyDictionary<int, string>> IdToOptions
+        IReadOnlyDictionary<string, IReadOnlyDictionary<int, string>> IdToOptions,
+        IReadOnlyDictionary<string, string> IdToText
+    );
+
+    private static StatsCache EmptyCache() => new(
+        new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),
+        new Dictionary<string, IReadOnlyDictionary<int, string>>(),
+        new Dictionary<string, string>(StringComparer.Ordinal)
     );
 
     public void Dispose()

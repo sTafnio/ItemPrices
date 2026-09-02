@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net.Http.Headers;
 
 namespace ItemPrices.Core;
@@ -55,14 +56,30 @@ public sealed class RateLimiter
     /// </summary>
     public void UpdateFromHeaders(HttpResponseHeaders headers)
     {
-        // Check for Retry-After header (429 response)
-        if (headers.TryGetValues("Retry-After", out var retryValues) &&
-            int.TryParse(retryValues.FirstOrDefault(), out var retrySeconds))
+        // Check for Retry-After header (429 response). Per RFC, it may be either a delay in
+        // seconds or an absolute HTTP-date; handle both rather than silently ignoring the date form.
+        if (headers.TryGetValues("Retry-After", out var retryValues))
         {
-            lock (_lock)
+            var raw = retryValues.FirstOrDefault();
+            int? retrySeconds = null;
+
+            if (int.TryParse(raw, out var seconds))
             {
-                _forcedWaitUntil = DateTime.UtcNow.AddSeconds(retrySeconds + 1); // +1s buffer
-                Console.WriteLine($"[ERROR] 429 Too Many Requests! Waiting {retrySeconds}s...");
+                retrySeconds = seconds;
+            }
+            else if (DateTimeOffset.TryParse(raw, CultureInfo.InvariantCulture,
+                         DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out var when))
+            {
+                retrySeconds = (int)Math.Ceiling(Math.Max(0, (when - DateTimeOffset.UtcNow).TotalSeconds));
+            }
+
+            if (retrySeconds is not null)
+            {
+                lock (_lock)
+                {
+                    _forcedWaitUntil = DateTime.UtcNow.AddSeconds(retrySeconds.Value + 1); // +1s buffer
+                    Console.WriteLine($"[ERROR] 429 Too Many Requests! Waiting {retrySeconds}s...");
+                }
             }
         }
 

@@ -1,0 +1,75 @@
+{
+  "name": "Screams of the Desiccated",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique",
+    "corrupted": false
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_3810260531",
+      "text": "You have Massive Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_845062586",
+      "text": "You have Acceleration Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2752009372",
+      "text": "You have Replenishing Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3878995435",
+      "text": "You have Greater Skeletal Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1525347447",
+      "text": "You have Gloom Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1665800734",
+      "text": "You have Brutal Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1451444229",
+      "text": "You have Impenetrable Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3934633832",
+      "text": "You have Resistance Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3677336814",
+      "text": "You have Greater Freezing Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1941745370",
+      "text": "You have Echoing Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1962944794",
+      "text": "You have Diamond Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1838429243",
+      "text": "You have Greater Shocking Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_736980450",
+      "text": "You have Resonating Shrine Buff while affected by no Flasks",
+      "enumerateOptions": false
+    }
+  ]
+}

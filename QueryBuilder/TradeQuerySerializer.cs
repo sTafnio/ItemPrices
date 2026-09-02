@@ -23,54 +23,67 @@ public static class TradeQuerySerializer
             ["status"] = new { option = query.Status }
         };
 
-        // Build stat filters
+        // Exact unique name / base type (used by the Foulborn searches; harmless when null).
+        if (!string.IsNullOrWhiteSpace(query.Name))
+        {
+            queryObj["name"] = query.Name;
+        }
+        if (!string.IsNullOrWhiteSpace(query.Type))
+        {
+            queryObj["type"] = query.Type;
+        }
+
+        // Build stat groups: the primary group from the flat StatFilters list, plus any additional
+        // groups (e.g. a "not" group excluding other mods to isolate a specific variant).
+        var statGroups = new List<Dictionary<string, object>>();
+
         if (query.StatFilters.Count > 0)
         {
-            var filters = query.StatFilters.Select(BuildStatFilter).ToList();
+            statGroups.Add(BuildStatGroup(query.StatGroupType, query.StatGroupMinCount, query.StatFilters));
+        }
 
-            queryObj["stats"] = new[]
+        foreach (var group in query.StatGroups)
+        {
+            if (group.Filters.Count == 0) continue; // an empty group would match everything/nothing — drop it
+            statGroups.Add(BuildStatGroup(group.Type, group.MinCount, group.Filters));
+        }
+
+        if (statGroups.Count > 0)
+        {
+            queryObj["stats"] = statGroups;
+        }
+
+        // Build filters section. type_filters.rarity and misc_filters.corrupted use the same
+        // structure on both the trade and trade2 (PoE2) endpoints, so emit them for both versions.
+        // Without this, rarity/corruption constraints were silently dropped for PoE2, polluting
+        // prices with corrupted/non-unique listings.
+        var filtersSection = new Dictionary<string, object>();
+
+        // Type filters (rarity only)
+        var typeFilters = BuildTypeFilters(query.Constraints);
+        if (typeFilters.Count > 0)
+        {
+            filtersSection["type_filters"] = new Dictionary<string, object>
             {
-                new Dictionary<string, object>
-                {
-                    ["type"] = query.StatGroupType,
-                    ["value"] = new { min = query.StatGroupMinCount },
-                    ["filters"] = filters,
-                    ["disabled"] = false
-                }
+                ["filters"] = typeFilters,
+                ["disabled"] = false
             };
         }
 
-        // Build filters section (PoE1 only for now, PoE2 rejects the entire section for some items)
-        if (query.Version == Items.GameVersion.Poe1)
+        // Misc filters (corrupted only)
+        var miscFilters = BuildMiscFilters(query.Constraints);
+        if (miscFilters.Count > 0)
         {
-            var filtersSection = new Dictionary<string, object>();
-
-            // Type filters (rarity only)
-            var typeFilters = BuildTypeFilters(query.Constraints);
-            if (typeFilters.Count > 0)
+            filtersSection["misc_filters"] = new Dictionary<string, object>
             {
-                filtersSection["type_filters"] = new Dictionary<string, object>
-                {
-                    ["filters"] = typeFilters,
-                    ["disabled"] = false
-                };
-            }
+                ["filters"] = miscFilters,
+                ["disabled"] = false
+            };
+        }
 
-            // Misc filters (corrupted only)
-            var miscFilters = BuildMiscFilters(query.Constraints);
-            if (miscFilters.Count > 0)
-            {
-                filtersSection["misc_filters"] = new Dictionary<string, object>
-                {
-                    ["filters"] = miscFilters,
-                    ["disabled"] = false
-                };
-            }
-
-            if (filtersSection.Count > 0)
-            {
-                queryObj["filters"] = filtersSection;
-            }
+        if (filtersSection.Count > 0)
+        {
+            queryObj["filters"] = filtersSection;
         }
 
         var root = new Dictionary<string, object>
@@ -83,6 +96,24 @@ public static class TradeQuerySerializer
         };
 
         return JsonSerializer.Serialize(root, JsonOptions);
+    }
+
+    private static Dictionary<string, object> BuildStatGroup(string type, int? minCount, IEnumerable<StatFilter> filters)
+    {
+        var group = new Dictionary<string, object>
+        {
+            ["type"] = type,
+            ["filters"] = filters.Select(BuildStatFilter).ToList(),
+            ["disabled"] = false
+        };
+
+        // Only count/weighted groups carry a value threshold; and/not/if must not have one.
+        if (minCount is { } min && type is "count" or "weight" or "weighted")
+        {
+            group["value"] = new { min };
+        }
+
+        return group;
     }
 
     private static Dictionary<string, object> BuildStatFilter(StatFilter filter)
@@ -150,6 +181,11 @@ public static class TradeQuerySerializer
         if (constraints.Corrupted.HasValue)
         {
             filters["corrupted"] = new { option = constraints.Corrupted.Value.ToString().ToLowerInvariant() };
+        }
+
+        if (constraints.Mutated.HasValue)
+        {
+            filters["mutated"] = new { option = constraints.Mutated.Value.ToString().ToLowerInvariant() };
         }
 
         return filters;

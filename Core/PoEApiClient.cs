@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Net.Sockets;
 using System.Text;
+using System.Text.Json;
 using ItemPrices.Items;
 
 namespace ItemPrices.Core;
@@ -127,16 +128,18 @@ public sealed class PoEApiClient : IPoEApiClient
         return (result?.Id, result?.Result ?? []);
     }
 
-    public async Task<FetchResponse?> FetchItemsAsync(
+    public async Task<FetchResult> FetchItemsAsync(
         IEnumerable<string> itemIds,
         string searchId,
         CancellationToken cancellationToken = default)
     {
-        if (!itemIds.Any()) return null;
+        // Materialize once: the source is enumerated for both the empty-check and the join.
+        var idList = itemIds as IReadOnlyList<string> ?? itemIds.ToList();
+        if (idList.Count == 0) return FetchResult.Empty;
 
         await _rateLimiter.WaitForSlotAsync("fetch", cancellationToken).ConfigureAwait(false);
 
-        var ids = string.Join(",", itemIds);
+        var ids = string.Join(",", idList);
         var request = new HttpRequestMessage(HttpMethod.Get, $"{ApiPath}/fetch/{ids}?query={searchId}");
 
         // GET specific headers from browser
@@ -148,11 +151,31 @@ public sealed class PoEApiClient : IPoEApiClient
         if (!response.IsSuccessStatusCode)
         {
             await HandleApiErrorAsync(response, "Fetch", cancellationToken).ConfigureAwait(false);
-            return null;
+            return FetchResult.Failed;
         }
 
-        return await response.Content.ReadFromJsonAsync<FetchResponse>(cancellationToken).ConfigureAwait(false);
+        // Buffer the full body before deserializing: ItemModConverter walks tokens (Skip), which
+        // throws "Cannot skip tokens on partial JSON" if a streamed read hands it a value cut off
+        // at a network-chunk boundary. Fetch bodies are small, so buffering costs nothing.
+        var raw = await response.Content.ReadAsByteArrayAsync(cancellationToken).ConfigureAwait(false);
+        FetchResponse? body;
+        try
+        {
+            body = JsonSerializer.Deserialize<FetchResponse>(raw, FetchJsonOptions);
+        }
+        catch (JsonException ex)
+        {
+            Console.WriteLine($"[ERROR] Fetch response did not parse: {ex.Message}");
+            return FetchResult.Failed;
+        }
+
+        // A 200 whose body doesn't deserialize to a result array is a failure, not "no items".
+        return body?.Result is null
+            ? FetchResult.Failed
+            : FetchResult.FromItems(body.Result);
     }
+
+    private static readonly JsonSerializerOptions FetchJsonOptions = new(JsonSerializerDefaults.Web);
 
     /// <summary>
     /// Build the public trade search URL for a given search ID.
@@ -186,7 +209,7 @@ public sealed class PoEApiClient : IPoEApiClient
                 Console.WriteLine("\n[TROUBLESHOOTING] HTTP 400 (Bad Request) detected.");
                 Console.WriteLine("This usually means the search query was rejected. Common causes:");
                 Console.WriteLine("  - The league name specified in 'appsettings.json' is incorrect (case-sensitive) or has ended.");
-                Console.WriteLine("  - The search query exceeded the maximum allowed number of stat filters (usually 100 on standard endpoints).");
+                Console.WriteLine("  - The search query exceeded the maximum allowed number of stat filters (lower 'maxFiltersPerSearch' in 'appsettings.json' if so).");
                 Console.WriteLine("  - The API structure has changed or some stat pattern mapped to an invalid state.\n");
                 break;
             case HttpStatusCode.TooManyRequests:
@@ -213,7 +236,10 @@ public sealed class PoEApiClient : IPoEApiClient
 
         try
         {
+            // Respect the API rate limit for this endpoint too, rather than firing unthrottled.
+            await _rateLimiter.WaitForSlotAsync(null, cancellationToken).ConfigureAwait(false);
             var response = await _client.GetAsync(url, cancellationToken).ConfigureAwait(false);
+            _rateLimiter.UpdateFromHeaders(response.Headers);
             if (!response.IsSuccessStatusCode)
             {
                 await HandleApiErrorAsync(response, $"Download stats ({version})", cancellationToken).ConfigureAwait(false);

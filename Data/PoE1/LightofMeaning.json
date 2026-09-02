@@ -1,0 +1,74 @@
+{
+  "name": "Light of Meaning",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_1223932609",
+      "text": "Passive Skills in Radius also grant +# to maximum Life",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3382199855",
+      "text": "Passive Skills in Radius also grant +# to maximum Mana",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3901726941",
+      "text": "Passive Skills in Radius also grant #% increased Global Critical Strike Chance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3587101704",
+      "text": "Passive Skills in Radius also grant +# to all Attributes",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1812306107",
+      "text": "Passive Skills in Radius also grant +#% to Chaos Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3252387974",
+      "text": "Passive Skills in Radius also grant #% increased Physical Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_719810173",
+      "text": "Passive Skills in Radius also grant #% increased Fire Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2999571636",
+      "text": "Passive Skills in Radius also grant #% increased Cold Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3556460433",
+      "text": "Passive Skills in Radius also grant #% increased Lightning Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1313763128",
+      "text": "Passive Skills in Radius also grant #% increased Chaos Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1647724040",
+      "text": "Passive Skills in Radius also grant #% increased Armour",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3761482453",
+      "text": "Passive Skills in Radius also grant #% increased Evasion Rating",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4215928287",
+      "text": "Passive Skills in Radius also grant #% increased Energy Shield",
+      "enumerateOptions": false
+    }
+  ]
+}

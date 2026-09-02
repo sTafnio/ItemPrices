@@ -25,6 +25,9 @@ public sealed record ItemConstraints
     /// <summary>Filter by corrupted state. null = any, true = corrupted only, false = uncorrupted only.</summary>
     public bool? Corrupted { get; init; }
 
+    /// <summary>Filter by Foulborn/mutated state (misc_filters.mutated). null = any, true = foulborn only, false = clean only.</summary>
+    public bool? Mutated { get; init; }
+
     // --- Static Factory Methods ---
     public static ItemConstraints None => new();
 

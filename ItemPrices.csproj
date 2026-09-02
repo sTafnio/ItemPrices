@@ -8,7 +8,18 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Update="appsettings.json">
+    <InternalsVisibleTo Include="ItemPrices.Tests" />
+  </ItemGroup>
+
+  <!-- The test project lives under Tests/; keep its sources out of this app's compilation. -->
+  <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
+    <None Remove="Tests\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- appsettings.json is gitignored (holds session secrets); copy it only when present. -->
+    <None Update="appsettings.json" Condition="Exists('appsettings.json')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="Data\**\*.json">

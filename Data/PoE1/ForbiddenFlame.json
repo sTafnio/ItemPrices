@@ -1,0 +1,834 @@
+{
+  "name": "Forbidden Flame",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_1190333629|38999",
+      "text": "Allocates Ancestral Fury if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|40510",
+      "text": "Allocates Arcane Blessing if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|59920",
+      "text": "Allocates Aspect of Carnage if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|43122",
+      "text": "Allocates Assassin if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|40059",
+      "text": "Allocates Augury of Penitence if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|55509",
+      "text": "Allocates Avatar of the Wilds if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|44482",
+      "text": "Allocates Avidity if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|62817",
+      "text": "Allocates Bane of Legends if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|4917",
+      "text": "Allocates Bastion of Elements if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|39728",
+      "text": "Allocates Bastion of Hope if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|4194",
+      "text": "Allocates Berserker if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|47778",
+      "text": "Allocates Bomb Specialist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|14603",
+      "text": "Allocates Bone Barrier if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|5087",
+      "text": "Allocates Born in the Shadows if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|258",
+      "text": "Allocates Bringer of Ruin if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|10143",
+      "text": "Allocates Brutal Fervour if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|14103",
+      "text": "Allocates Calculated Risk if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|38918",
+      "text": "Allocates Chain Reaction if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|39598",
+      "text": "Allocates Champion if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|57052",
+      "text": "Allocates Chieftain if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|36017",
+      "text": "Allocates Commander of Darkness if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|25651",
+      "text": "Allocates Conviction of Power if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|23572",
+      "text": "Allocates Corpse Pact if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|24528",
+      "text": "Allocates Crave the Slaughter if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|34567",
+      "text": "Allocates Deadeye if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|48239",
+      "text": "Allocates Deathmarked if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|9271",
+      "text": "Allocates Defy Pain if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|39834",
+      "text": "Allocates Demolitions Specialist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|8419",
+      "text": "Allocates Determined Survivor if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|922",
+      "text": "Allocates Divine Guidance if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|8281",
+      "text": "Allocates Elementalist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|34484",
+      "text": "Allocates Endless Hunger if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|26067",
+      "text": "Allocates Endless Munitions if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|40104",
+      "text": "Allocates Enduring Suffusion if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|29825",
+      "text": "Allocates Escape Artist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|3554",
+      "text": "Allocates Essence Glutton if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|29662",
+      "text": "Allocates Experienced Herbalist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|45313",
+      "text": "Allocates Far Shot if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|42469",
+      "text": "Allocates Fatal Flourish if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|27604",
+      "text": "Allocates First to Strike, Last to Fall if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|5443",
+      "text": "Allocates Focal Point if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|18335",
+      "text": "Allocates For the Jugular if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|62504",
+      "text": "Allocates Forbidden Power if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|31700",
+      "text": "Allocates Fortitude if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|47630",
+      "text": "Allocates Frigid Wake if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|18054",
+      "text": "Allocates Fury of Nature if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|24848",
+      "text": "Allocates Gathering Winds if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|34774",
+      "text": "Allocates Gladiator if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|29630",
+      "text": "Allocates Gore Dancer if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|27864",
+      "text": "Allocates Gratuitous Violence if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|30919",
+      "text": "Allocates Guardian if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|61372",
+      "text": "Allocates Harmony of Purpose if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|57331",
+      "text": "Allocates Harness the Void if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|3184",
+      "text": "Allocates Headsman if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|57197",
+      "text": "Allocates Heart of Destruction if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|28884",
+      "text": "Allocates Heartstopper if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|42144",
+      "text": "Allocates Hierophant if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|1731",
+      "text": "Allocates Hinekora, Death's Fury if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|60462",
+      "text": "Allocates Illuminated Devotion if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|38180",
+      "text": "Allocates Impact if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|52435",
+      "text": "Allocates Indomitable Resolve if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|48214",
+      "text": "Allocates Inevitable Judgement if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|21192",
+      "text": "Allocates Infused Toxins if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|43962",
+      "text": "Allocates Inquisitor if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|11412",
+      "text": "Allocates Inspirational if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|19417",
+      "text": "Allocates Instruments of Virtue if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|13851",
+      "text": "Allocates Instruments of Zeal if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|15616",
+      "text": "Allocates Jagged Technique if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|61072",
+      "text": "Allocates Juggernaut if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|21264",
+      "text": "Allocates Knife in the Back if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|11597",
+      "text": "Allocates Lesson of the Seasons if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|56461",
+      "text": "Allocates Liege of the Primordial if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|51462",
+      "text": "Allocates Like Clockwork if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|3458",
+      "text": "Allocates Marshal of Divinity if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|61805",
+      "text": "Allocates Master Alchemist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|6038",
+      "text": "Allocates Master Distiller if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|63293",
+      "text": "Allocates Master Surgeon if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|1697",
+      "text": "Allocates Master Toxicist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|13374",
+      "text": "Allocates Master of Metal if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|16306",
+      "text": "Allocates Masterful Form if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|61259",
+      "text": "Allocates Mastermind of Discord if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|63490",
+      "text": "Allocates Measured Retaliation if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|54159",
+      "text": "Allocates Mindless Aggression if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|48719",
+      "text": "Allocates Mistress of Sacrifice if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|28782",
+      "text": "Allocates Mistwalker if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|2598",
+      "text": "Allocates More Than Skill if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|4849",
+      "text": "Allocates Mother's Teachings if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|1945",
+      "text": "Allocates Mystical Infusion if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|51101",
+      "text": "Allocates Nature's Adrenaline if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|65296",
+      "text": "Allocates Nature's Boon if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|40813",
+      "text": "Allocates Nature's Reprisal if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|10099",
+      "text": "Allocates Necromancer if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|50692",
+      "text": "Allocates Ngamahu, Flame's Advance if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|27602",
+      "text": "Allocates Nine Lives if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|31364",
+      "text": "Allocates Oath of Spring if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|33645",
+      "text": "Allocates Oath of Summer if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|16848",
+      "text": "Allocates Oath of Winter if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|12597",
+      "text": "Allocates Occultist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|2872",
+      "text": "Allocates Occupying Force if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|23225",
+      "text": "Allocates One Step Ahead if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|19083",
+      "text": "Allocates Opportunistic if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|17315",
+      "text": "Allocates Overwhelm if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|9327",
+      "text": "Allocates Pathfinder if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|28535",
+      "text": "Allocates Perfect Crime if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|32816",
+      "text": "Allocates Pious Path if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|11490",
+      "text": "Allocates Plaguebringer if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|55867",
+      "text": "Allocates Polymath if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|37127",
+      "text": "Allocates Profane Bloom if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|1105",
+      "text": "Allocates Pursuit of Faith if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|16940",
+      "text": "Allocates Pyromaniac if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|4494",
+      "text": "Allocates Radiant Crusade if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|42264",
+      "text": "Allocates Radiant Faith if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|61355",
+      "text": "Allocates Ramako, Sun's Light if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|61627",
+      "text": "Allocates Ricochet if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|53884",
+      "text": "Allocates Righteous Providence if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|57560",
+      "text": "Allocates Rite of Ruin if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|34434",
+      "text": "Allocates Ritual of Awakening if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|58827",
+      "text": "Allocates Saboteur if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|39790",
+      "text": "Allocates Sanctuary if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|29026",
+      "text": "Allocates Sanctuary of Thought if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|57568",
+      "text": "Allocates Searing Purity if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|36958",
+      "text": "Allocates Seasoned Hunter if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|29844",
+      "text": "Allocates Shadowed Blood if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|53123",
+      "text": "Allocates Shaper of Flames if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|27038",
+      "text": "Allocates Shaper of Storms if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|40810",
+      "text": "Allocates Shaper of Winter if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|57175",
+      "text": "Allocates Shrapnel Specialist if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|51492",
+      "text": "Allocates Sign of Purpose if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|31667",
+      "text": "Allocates Sione, Sun's Roar if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|43195",
+      "text": "Allocates Slayer if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|48999",
+      "text": "Allocates Soul Drinker if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|41891",
+      "text": "Allocates Spellbreaker if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|32947",
+      "text": "Allocates Swift Killer if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|48480",
+      "text": "Allocates Tasalio, Cleansing Water if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|5029",
+      "text": "Allocates Tawhoa, Forest's Strength if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|55146",
+      "text": "Allocates Time of Need if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|19598",
+      "text": "Allocates Toxic Delivery if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|6778",
+      "text": "Allocates Trickster if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|53095",
+      "text": "Allocates Tukohama, War's Herald if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|53816",
+      "text": "Allocates Unbreakable if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|44297",
+      "text": "Allocates Undeniable if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|1734",
+      "text": "Allocates Unflinching if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|5502",
+      "text": "Allocates Unhallowed Rite if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|31344",
+      "text": "Allocates Unholy Authority if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|19355",
+      "text": "Allocates Unleashed Potential if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|65153",
+      "text": "Allocates Unnatural Strength if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|56789",
+      "text": "Allocates Unrelenting if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|4242",
+      "text": "Allocates Unstable Infusion if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|33940",
+      "text": "Allocates Unstoppable Hero if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|5819",
+      "text": "Allocates Unstoppable if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|17988",
+      "text": "Allocates Untiring if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|19641",
+      "text": "Allocates Unwavering Crusade if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|64768",
+      "text": "Allocates Unwavering Faith if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|62595",
+      "text": "Allocates Unyielding if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|32249",
+      "text": "Allocates Valako, Storm's Embrace if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|37492",
+      "text": "Allocates Vile Bastion if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|27096",
+      "text": "Allocates Void Beacon if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|32251",
+      "text": "Allocates War Bringer if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|758",
+      "text": "Allocates War of Attrition if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|8656",
+      "text": "Allocates Warden if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|52575",
+      "text": "Allocates Weapon Master if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|23169",
+      "text": "Allocates Wind Ward if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|25309",
+      "text": "Allocates Withering Presence if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|35750",
+      "text": "Allocates Worthy Causes if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1190333629|56967",
+      "text": "Allocates Worthy Foe if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Thread of Hope",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique",
+    "corrupted": false
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_3642528642|1",
+      "text": "Only affects Passives in Small Ring",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3642528642|2",
+      "text": "Only affects Passives in Medium Ring",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3642528642|3",
+      "text": "Only affects Passives in Large Ring",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3642528642|4",
+      "text": "Only affects Passives in Very Large Ring",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3642528642|5",
+      "text": "Only affects Passives in Massive Ring",
+      "enumerateOptions": false
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "Balance of Terror",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique",
+    "corrupted": false
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_40907696",
+      "text": "You are Unaffected by Ignite if you've cast Flammability in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3259812992",
+      "text": "Inflict Fire Exposure on Hit if you've cast Flammability in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4194606073",
+      "text": "You are Unaffected by Freeze if you've cast Frostbite in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1168138239",
+      "text": "Cold Exposure on Hit if you've cast Frostbite in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2517037025",
+      "text": "You are Unaffected by Shock if you've cast Conductivity in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3339663313",
+      "text": "Inflict Lightning Exposure on Hit if you've cast Conductivity in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2921954092",
+      "text": "Immune to Exposure if you've cast Elemental Weakness in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4281949537",
+      "text": "Gain #% of Physical Damage as a Random Element if you've cast Elemental Weakness in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_971937289",
+      "text": "You are Unaffected by Bleeding if you've cast Vulnerability in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2304988974",
+      "text": "#% chance to deal Double Damage if you've cast Vulnerability in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2773026887",
+      "text": "Immune to Curses if you've cast Despair in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1904031052",
+      "text": "Inflict Withered for 2 seconds on Hit if you've cast Despair in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4077357269",
+      "text": "Take no Extra Damage from Critical Strikes if you've cast Enfeeble in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2379274646",
+      "text": "+#% to Critical Strike Multiplier if you've cast Enfeeble in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3616500790",
+      "text": "Action Speed cannot be modified to below Base Value if you've cast Temporal Chains in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2954796309",
+      "text": "#% increased Cooldown Recovery Rate if you've cast Temporal Chains in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2713909980",
+      "text": "Immune to Reflected Damage if you've cast Punishment in the past 10 seconds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_91505809",
+      "text": "Intimidate Enemies on Hit if you've cast Punishment in the past 10 seconds",
+      "enumerateOptions": false
+    }
+  ]
+}

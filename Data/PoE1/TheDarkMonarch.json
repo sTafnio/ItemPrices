@@ -1,0 +1,85 @@
+{
+  "name": "The Dark Monarch",
+  "version": "Poe1",
+  "constraints": {
+    "rarity": "Unique",
+    "corrupted": false
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_56473917|1",
+      "text": "Maximum number of Animated Weapons is Doubled\nCannot have Minions other than Animated Weapons",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|2",
+      "text": "Maximum number of Summoned Golems is Doubled\nCannot have Minions other than Summoned Golems",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|3",
+      "text": "Maximum number of Summoned Raging Spirits is Doubled\nCannot have Minions other than Summoned Raging Spirits",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|4",
+      "text": "Maximum number of Raised Spectres is Doubled\nCannot have Minions other than Raised Spectres",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|5",
+      "text": "Maximum number of Raised Spiders is Doubled\nCannot have Minions other than Raised Spiders",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|6",
+      "text": "Maximum number of Raised Zombies is Doubled\nCannot have Minions other than Raised Zombies",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|7",
+      "text": "Maximum number of Summoned Reapers is Doubled\nCannot have Minions other than Summoned Reapers",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|8",
+      "text": "Maximum number of Sentinels of Absolution is Doubled\nCannot have Minions other than Sentinels of Absolution",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|9",
+      "text": "Maximum number of Sentinels of Dominance is Doubled\nCannot have Minions other than Sentinels of Dominance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|10",
+      "text": "Maximum number of Sentinels of Purity is Doubled\nCannot have Minions other than Sentinels of Purity",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|11",
+      "text": "Maximum number of Summoned Holy Relics is Doubled\nCannot have Minions other than Summoned Holy Relics",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|12",
+      "text": "Maximum number of Summoned Phantasms is Doubled\nCannot have Minions other than Summoned Phantasms",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|13",
+      "text": "Maximum number of Summoned Skeletons is Doubled\nCannot have Minions other than Summoned Skeletons",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|14",
+      "text": "Maximum number of Summoned Spectral Wolves is Doubled\nCannot have Minions other than Summoned Spectral Wolves",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|15",
+      "text": "Maximum number of Living Lightning is Doubled\nCannot have Minions other than Living Lightning",
+      "enumerateOptions": false
+    }
+  ]
+}
