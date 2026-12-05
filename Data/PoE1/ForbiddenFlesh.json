@@ -331,6 +331,11 @@
       "enumerateOptions": false
     },
     {
+      "statId": "explicit.stat_2460506030|3154",
+      "text": "Allocates Instruments of Justice if you have the matching modifier on Forbidden Flame",
+      "enumerateOptions": false
+    },
+    {
       "statId": "explicit.stat_2460506030|19417",
       "text": "Allocates Instruments of Virtue if you have the matching modifier on Forbidden Flame",
       "enumerateOptions": false

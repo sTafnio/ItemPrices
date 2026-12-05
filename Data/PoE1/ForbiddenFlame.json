@@ -331,6 +331,11 @@
       "enumerateOptions": false
     },
     {
+      "statId": "explicit.stat_1190333629|3154",
+      "text": "Allocates Instruments of Justice if you have the matching modifier on Forbidden Flesh",
+      "enumerateOptions": false
+    },
+    {
       "statId": "explicit.stat_1190333629|19417",
       "text": "Allocates Instruments of Virtue if you have the matching modifier on Forbidden Flesh",
       "enumerateOptions": false

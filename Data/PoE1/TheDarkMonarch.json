@@ -80,6 +80,11 @@
       "statId": "explicit.stat_56473917|15",
       "text": "Maximum number of Living Lightning is Doubled\nCannot have Minions other than Living Lightning",
       "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_56473917|16",
+      "text": "Maximum number of Holy Armaments is Doubled\nCannot have Minions other than Holy Armaments",
+      "enumerateOptions": false
     }
   ]
 }

@@ -28,6 +28,16 @@ public sealed record ItemConstraints
     /// <summary>Filter by Foulborn/mutated state (misc_filters.mutated). null = any, true = foulborn only, false = clean only.</summary>
     public bool? Mutated { get; init; }
 
+    /// <summary>
+    /// Exact unique name (query.name), e.g. "Split Personality". Needed when an item's mods are generic
+    /// stats other items roll too (Split Personality's "+5 to maximum Life"), so stat filters alone
+    /// don't identify it. Part of the record's equality, so combined URLs never mix named and unnamed configs.
+    /// </summary>
+    public string? Name { get; init; }
+
+    /// <summary>Exact base type (query.type), e.g. "Crimson Jewel".</summary>
+    public string? Type { get; init; }
+
     // --- Static Factory Methods ---
     public static ItemConstraints None => new();
 

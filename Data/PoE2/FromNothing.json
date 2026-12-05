@@ -1,0 +1,174 @@
+{
+  "name": "From Nothing",
+  "version": "Poe2",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_2422708892|45202",
+      "text": "Passives in Radius of Ancestral Bond can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|18684",
+      "text": "Passives in Radius of Avatar of Fire can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|42680",
+      "text": "Passives in Radius of Blackflame Covenant can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|51749",
+      "text": "Passives in Radius of Blood Magic can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|56605",
+      "text": "Passives in Radius of Bulwark can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|56349",
+      "text": "Passives in Radius of Chaos Inoculation can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|33979",
+      "text": "Passives in Radius of Conduit can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|9085",
+      "text": "Passives in Radius of Crimson Assault can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|14226",
+      "text": "Passives in Radius of Dance with Death can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|57513",
+      "text": "Passives in Radius of Eldritch Battery can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|46742",
+      "text": "Passives in Radius of Elemental Equilibrium can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|33404",
+      "text": "Passives in Radius of Eternal Youth can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|32349",
+      "text": "Passives in Radius of Giant's Blood can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|19288",
+      "text": "Passives in Radius of Glancing Blows can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|34497",
+      "text": "Passives in Radius of Heartstopper can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|64601",
+      "text": "Passives in Radius of Hollow Palm Technique can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|28492",
+      "text": "Passives in Radius of Iron Reflexes can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|61942",
+      "text": "Passives in Radius of Lord of the Wilds can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|45918",
+      "text": "Passives in Radius of Mind Over Matter can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|39935",
+      "text": "Passives in Radius of Necromantic Talisman can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|25100",
+      "text": "Passives in Radius of Oasis can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|55048",
+      "text": "Passives in Radius of Pain Attunement can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|37484",
+      "text": "Passives in Radius of Primal Hunger can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|44017",
+      "text": "Passives in Radius of Resolute Technique can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|25520",
+      "text": "Passives in Radius of Resonance can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|11230",
+      "text": "Passives in Radius of Ritual Cadence can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|49547",
+      "text": "Passives in Radius of Scarred Faith can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|41861",
+      "text": "Passives in Radius of Trusted Kinship can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|14540",
+      "text": "Passives in Radius of Unwavering Stance can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|33369",
+      "text": "Passives in Radius of Vaal Pact can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|47759",
+      "text": "Passives in Radius of Whispers of Doom can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|49363",
+      "text": "Passives in Radius of Wildsurge Incantation can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2422708892|52",
+      "text": "Passives in Radius of Zealot's Oath can be Allocated without being connected to your tree",
+      "enumerateOptions": false
+    }
+  ]
+}

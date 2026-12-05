@@ -23,14 +23,14 @@ public static class TradeQuerySerializer
             ["status"] = new { option = query.Status }
         };
 
-        // Exact unique name / base type (used by the Foulborn searches; harmless when null).
-        if (!string.IsNullOrWhiteSpace(query.Name))
+        // Exact unique name / base type (Foulborn searches, and configs whose mods are generic stats).
+        if (!string.IsNullOrWhiteSpace(query.Constraints.Name))
         {
-            queryObj["name"] = query.Name;
+            queryObj["name"] = query.Constraints.Name;
         }
-        if (!string.IsNullOrWhiteSpace(query.Type))
+        if (!string.IsNullOrWhiteSpace(query.Constraints.Type))
         {
-            queryObj["type"] = query.Type;
+            queryObj["type"] = query.Constraints.Type;
         }
 
         // Build stat groups: the primary group from the flat StatFilters list, plus any additional

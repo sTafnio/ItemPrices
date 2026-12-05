@@ -28,7 +28,7 @@
     },
     {
       "statId": "explicit.stat_2255585376",
-      "text": "#% of Physical Damage from your Hits cannot be Reflected while affected by Determination",
+      "text": "Prevent +#% of Reflected Physical Damage you would take while affected by Determination",
       "enumerateOptions": false
     },
     {
@@ -318,7 +318,7 @@
     },
     {
       "statId": "explicit.stat_1574578643",
-      "text": "#% of Elemental Damage from your Hits cannot be Reflected while affected by Purity of Elements",
+      "text": "Prevent +#% of Reflected Elemental Damage you would take while\naffected by Purity of Elements",
       "enumerateOptions": false
     },
     {

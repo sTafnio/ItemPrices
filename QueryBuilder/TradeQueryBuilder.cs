@@ -17,8 +17,6 @@ public sealed class TradeQueryBuilder
     private int _statGroupMinCount = 1;
     private ImmutableList<StatGroup> _statGroups = [];
     private Items.GameVersion _version = Items.GameVersion.Poe1;
-    private string? _name;
-    private string? _type;
 
     public TradeQueryBuilder WithStatus(string status)
     {
@@ -70,13 +68,13 @@ public sealed class TradeQueryBuilder
 
     public TradeQueryBuilder WithName(string? name)
     {
-        _name = name;
+        _constraints = _constraints with { Name = name };
         return this;
     }
 
     public TradeQueryBuilder WithType(string? type)
     {
-        _type = type;
+        _constraints = _constraints with { Type = type };
         return this;
     }
 
@@ -135,8 +133,6 @@ public sealed class TradeQueryBuilder
         Status = _status,
         StatFilters = _statFilters,
         Constraints = _constraints,
-        Name = _name,
-        Type = _type,
         SortField = _sortField,
         SortOrder = _sortOrder,
         StatGroupType = _statGroupType,

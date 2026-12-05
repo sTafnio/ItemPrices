@@ -1,0 +1,174 @@
+{
+  "name": "Flesh Crucible",
+  "version": "Poe2",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_3831171903|1",
+      "text": "Ancestral Bond",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|4",
+      "text": "Avatar of Fire",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|28",
+      "text": "Blackflame Covenant",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|5",
+      "text": "Blood Magic",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|24",
+      "text": "Bulwark",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|8",
+      "text": "Chaos Inoculation",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|13",
+      "text": "Conduit",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|26",
+      "text": "Crimson Assault",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|17",
+      "text": "Dance With Death",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|9",
+      "text": "Eldritch Battery",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|23",
+      "text": "Elemental Equilibrium",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|15",
+      "text": "Eternal Youth",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|2",
+      "text": "Giant's Blood",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|22",
+      "text": "Glancing Blows",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|18",
+      "text": "Heartstopper",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|27",
+      "text": "Hollow Palm Technique",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|21",
+      "text": "Iron Reflexes",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|31",
+      "text": "Lord of the Wilds",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|10",
+      "text": "Mind Over Matter",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|12",
+      "text": "Necromantic Talisman",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|19",
+      "text": "Oasis",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|7",
+      "text": "Pain Attunement",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|16",
+      "text": "Primal Hunger",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|6",
+      "text": "Resolute Technique",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|14",
+      "text": "Resonance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|29",
+      "text": "Ritual Cadence",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|30",
+      "text": "Scarred Faith",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|25",
+      "text": "Trusted Kinship",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|3",
+      "text": "Unwavering Stance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|20",
+      "text": "Vaal Pact",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|11",
+      "text": "Whispers of Doom",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|32",
+      "text": "Wildsurge Incantation",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3831171903|33",
+      "text": "Zealot's Oath",
+      "enumerateOptions": false
+    }
+  ]
+}

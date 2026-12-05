@@ -1,0 +1,48 @@
+{
+  "name": "Split Personality",
+  "version": "Poe1",
+  "modsPerItem": 2,
+  "constraints": {
+    "rarity": "Unique",
+    "name": "Split Personality",
+    "type": "Crimson Jewel"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_4080418644",
+      "text": "+5 to Strength"
+    },
+    {
+      "statId": "explicit.stat_3261801346",
+      "text": "+5 to Dexterity"
+    },
+    {
+      "statId": "explicit.stat_328541901",
+      "text": "+5 to Intelligence"
+    },
+    {
+      "statId": "explicit.stat_803737631",
+      "text": "+40 to Accuracy Rating"
+    },
+    {
+      "statId": "explicit.stat_809229260",
+      "text": "+40 to Armour"
+    },
+    {
+      "statId": "explicit.stat_2144192055",
+      "text": "+40 to Evasion Rating"
+    },
+    {
+      "statId": "explicit.stat_3299347043",
+      "text": "+5 to maximum Life"
+    },
+    {
+      "statId": "explicit.stat_1050105434",
+      "text": "+5 to maximum Mana"
+    },
+    {
+      "statId": "explicit.stat_3489782002",
+      "text": "+5 to maximum Energy Shield"
+    }
+  ]
+}

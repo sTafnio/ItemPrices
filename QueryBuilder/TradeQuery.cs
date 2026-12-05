@@ -18,15 +18,9 @@ public sealed record TradeQuery
     public ImmutableList<StatFilter> StatFilters { get; init; } = [];
 
     /// <summary>
-    /// Item-level constraints (corrupted, sockets, rarity, etc.).
+    /// Item-level constraints (rarity, corruption, exact unique name and base type, etc.).
     /// </summary>
     public ItemConstraints Constraints { get; init; } = ItemConstraints.None;
-
-    /// <summary>Optional exact unique name to match (query.name), e.g. "The Three Dragons".</summary>
-    public string? Name { get; init; }
-
-    /// <summary>Optional exact base type to match (query.type), e.g. "Golden Mask".</summary>
-    public string? Type { get; init; }
 
     /// <summary>
     /// Field to sort by (e.g., "price").

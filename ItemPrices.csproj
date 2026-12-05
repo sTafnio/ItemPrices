@@ -18,13 +18,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- appsettings.json is gitignored (holds session secrets); copy it only when present. -->
-    <None Update="appsettings.json" Condition="Exists('appsettings.json')">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
     <None Update="Data\**\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <!-- appsettings.json holds session secrets and is edited in place in the output folder (the app
+       reads its working directory first). Seed it from the repo copy only when the output has none,
+       so a rebuild never overwrites pasted cookies with the blank template. -->
+  <Target Name="SeedAppSettings" AfterTargets="Build"
+          Condition="Exists('$(MSBuildProjectDirectory)\appsettings.json') And !Exists('$(OutDir)appsettings.json')">
+    <Copy SourceFiles="$(MSBuildProjectDirectory)\appsettings.json" DestinationFolder="$(OutDir)" />
+  </Target>
 
 </Project>

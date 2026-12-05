@@ -1,0 +1,30 @@
+{
+  "name": "Voices",
+  "version": "Poe2",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_3929993388",
+      "text": "Allocates 2 Sinister Jewel sockets",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_3929993388",
+      "text": "Allocates 3 Sinister Jewel sockets",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_3929993388",
+      "text": "Allocates 4 Sinister Jewel sockets",
+      "enumerateOptions": false,
+      "min": 4,
+      "max": 4
+    }
+  ]
+}

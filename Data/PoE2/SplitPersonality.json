@@ -1,0 +1,40 @@
+{
+  "name": "Split Personality",
+  "version": "Poe2",
+  "modsPerItem": 1,
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_738592688",
+      "text": "Can Allocate Passive Skills from the Mercenary's starting point",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3116298775",
+      "text": "Can Allocate Passive Skills from the Ranger's starting point",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2218479786",
+      "text": "Can Allocate Passive Skills from the Shadow's starting point",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3359496001",
+      "text": "Can Allocate Passive Skills from the Sorceress's starting point",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1688294122",
+      "text": "Can Allocate Passive Skills from the Templar's starting point",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1359862146",
+      "text": "Can Allocate Passive Skills from the Warrior's starting point",
+      "enumerateOptions": false
+    }
+  ]
+}

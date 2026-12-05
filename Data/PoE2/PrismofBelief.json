@@ -1,0 +1,3425 @@
+{
+  "name": "Prism of Belief",
+  "version": "Poe2",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_448592698|8",
+      "text": "+2 to Level of all Alchemist's Boon Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|8",
+      "text": "+3 to Level of all Alchemist's Boon Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|208",
+      "text": "+2 to Level of all Ancestral Cry Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|208",
+      "text": "+3 to Level of all Ancestral Cry Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|21",
+      "text": "+2 to Level of all Ancestral Warrior Totem Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|21",
+      "text": "+3 to Level of all Ancestral Warrior Totem Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|98",
+      "text": "+2 to Level of all Arc Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|98",
+      "text": "+3 to Level of all Arc Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|11",
+      "text": "+2 to Level of all Archmage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|11",
+      "text": "+3 to Level of all Archmage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|119",
+      "text": "+2 to Level of all Arctic Armour Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|119",
+      "text": "+3 to Level of all Arctic Armour Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|237",
+      "text": "+2 to Level of all Arctic Howl Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|237",
+      "text": "+3 to Level of all Arctic Howl Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|135",
+      "text": "+2 to Level of all Armour Breaker Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|135",
+      "text": "+3 to Level of all Armour Breaker Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|174",
+      "text": "+2 to Level of all Armour Piercing Rounds Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|174",
+      "text": "+3 to Level of all Armour Piercing Rounds Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|86",
+      "text": "+2 to Level of all Artillery Ballista Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|86",
+      "text": "+3 to Level of all Artillery Ballista Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|5",
+      "text": "+2 to Level of all Attrition Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|5",
+      "text": "+3 to Level of all Attrition Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|30",
+      "text": "+2 to Level of all Ball Lightning Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|30",
+      "text": "+3 to Level of all Ball Lightning Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|242",
+      "text": "+2 to Level of all Barkskin Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|242",
+      "text": "+3 to Level of all Barkskin Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|100",
+      "text": "+2 to Level of all Barrage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|100",
+      "text": "+3 to Level of all Barrage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|67",
+      "text": "+2 to Level of all Barrier Invocation Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|67",
+      "text": "+3 to Level of all Barrier Invocation Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|12",
+      "text": "+2 to Level of all Berserk Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|12",
+      "text": "+3 to Level of all Berserk Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|63",
+      "text": "+2 to Level of all Blasphemy Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|63",
+      "text": "+3 to Level of all Blasphemy Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|3",
+      "text": "+2 to Level of all Blink Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|3",
+      "text": "+3 to Level of all Blink Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|178",
+      "text": "+2 to Level of all Blood Hunt Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|178",
+      "text": "+3 to Level of all Blood Hunt Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|192",
+      "text": "+2 to Level of all Bloodhound's Mark Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|192",
+      "text": "+3 to Level of all Bloodhound's Mark Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|145",
+      "text": "+2 to Level of all Bone Cage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|145",
+      "text": "+3 to Level of all Bone Cage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|31",
+      "text": "+2 to Level of all Bone Offering Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|31",
+      "text": "+3 to Level of all Bone Offering Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|163",
+      "text": "+2 to Level of all Boneshatter Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|163",
+      "text": "+3 to Level of all Boneshatter Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|107",
+      "text": "+2 to Level of all Bonestorm Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|107",
+      "text": "+3 to Level of all Bonestorm Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|238",
+      "text": "+2 to Level of all Briarpatch Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|238",
+      "text": "+3 to Level of all Briarpatch Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|1",
+      "text": "+2 to Level of all Cast on Critical Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|1",
+      "text": "+3 to Level of all Cast on Critical Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|2",
+      "text": "+2 to Level of all Cast on Dodge Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|2",
+      "text": "+3 to Level of all Cast on Dodge Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|215",
+      "text": "+2 to Level of all Cast on Elemental Ailment Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|215",
+      "text": "+3 to Level of all Cast on Elemental Ailment Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|65",
+      "text": "+2 to Level of all Cast on Freeze Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|65",
+      "text": "+3 to Level of all Cast on Freeze Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|66",
+      "text": "+2 to Level of all Cast on Ignite Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|66",
+      "text": "+3 to Level of all Cast on Ignite Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|69",
+      "text": "+2 to Level of all Cast on Minion Death Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|69",
+      "text": "+3 to Level of all Cast on Minion Death Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|64",
+      "text": "+2 to Level of all Cast on Shock Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|64",
+      "text": "+3 to Level of all Cast on Shock Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|7",
+      "text": "+2 to Level of all Charge Regulation Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|7",
+      "text": "+3 to Level of all Charge Regulation Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|55",
+      "text": "+2 to Level of all Charged Staff Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|55",
+      "text": "+3 to Level of all Charged Staff Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|26",
+      "text": "+2 to Level of all Cluster Grenade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|26",
+      "text": "+3 to Level of all Cluster Grenade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|76",
+      "text": "+2 to Level of all Combat Frenzy Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|76",
+      "text": "+3 to Level of all Combat Frenzy Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|37",
+      "text": "+2 to Level of all Comet Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|37",
+      "text": "+3 to Level of all Comet Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|82",
+      "text": "+2 to Level of all Conductivity Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|82",
+      "text": "+3 to Level of all Conductivity Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|159",
+      "text": "+2 to Level of all Contagion Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|159",
+      "text": "+3 to Level of all Contagion Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|202",
+      "text": "+2 to Level of all Convalescence Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|202",
+      "text": "+3 to Level of all Convalescence Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|232",
+      "text": "+2 to Level of all Cross Slash Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|232",
+      "text": "+3 to Level of all Cross Slash Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|203",
+      "text": "+2 to Level of all Cull The Weak Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|203",
+      "text": "+3 to Level of all Cull The Weak Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|58",
+      "text": "+2 to Level of all Dark Effigy Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|58",
+      "text": "+3 to Level of all Dark Effigy Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|70",
+      "text": "+2 to Level of all Defiance Banner Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|70",
+      "text": "+3 to Level of all Defiance Banner Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|46",
+      "text": "+2 to Level of all Despair Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|46",
+      "text": "+3 to Level of all Despair Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|78",
+      "text": "+2 to Level of all Detonate Dead Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|78",
+      "text": "+3 to Level of all Detonate Dead Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|56",
+      "text": "+2 to Level of all Detonating Arrow Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|56",
+      "text": "+3 to Level of all Detonating Arrow Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|234",
+      "text": "+2 to Level of all Devour Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|234",
+      "text": "+3 to Level of all Devour Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|177",
+      "text": "+2 to Level of all Disengage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|177",
+      "text": "+3 to Level of all Disengage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|4",
+      "text": "+2 to Level of all Dread Banner Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|4",
+      "text": "+3 to Level of all Dread Banner Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|158",
+      "text": "+2 to Level of all Earthquake Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|158",
+      "text": "+3 to Level of all Earthquake Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|84",
+      "text": "+2 to Level of all Earthshatter Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|84",
+      "text": "+3 to Level of all Earthshatter Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|110",
+      "text": "+2 to Level of all Electrocuting Arrow Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|110",
+      "text": "+3 to Level of all Electrocuting Arrow Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|6",
+      "text": "+2 to Level of all Elemental Conflux Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|6",
+      "text": "+3 to Level of all Elemental Conflux Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|72",
+      "text": "+2 to Level of all Elemental Invocation Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|72",
+      "text": "+3 to Level of all Elemental Invocation Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|196",
+      "text": "+2 to Level of all Elemental Sundering Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|196",
+      "text": "+3 to Level of all Elemental Sundering Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|216",
+      "text": "+2 to Level of all Elemental Weakness Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|216",
+      "text": "+3 to Level of all Elemental Weakness Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|149",
+      "text": "+2 to Level of all Ember Fusillade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|149",
+      "text": "+3 to Level of all Ember Fusillade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|43",
+      "text": "+2 to Level of all Emergency Reload Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|43",
+      "text": "+3 to Level of all Emergency Reload Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|134",
+      "text": "+2 to Level of all Enfeeble Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|134",
+      "text": "+3 to Level of all Enfeeble Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|230",
+      "text": "+2 to Level of all Entangle Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|230",
+      "text": "+3 to Level of all Entangle Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|165",
+      "text": "+2 to Level of all Escape Shot Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|165",
+      "text": "+3 to Level of all Escape Shot Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|139",
+      "text": "+2 to Level of all Essence Drain Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|139",
+      "text": "+3 to Level of all Essence Drain Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|239",
+      "text": "+2 to Level of all Eternal Rage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|239",
+      "text": "+3 to Level of all Eternal Rage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|168",
+      "text": "+2 to Level of all Explosive Grenade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|168",
+      "text": "+3 to Level of all Explosive Grenade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|92",
+      "text": "+2 to Level of all Explosive Shot Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|92",
+      "text": "+3 to Level of all Explosive Shot Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|184",
+      "text": "+2 to Level of all Explosive Spear Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|184",
+      "text": "+3 to Level of all Explosive Spear Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|18",
+      "text": "+2 to Level of all Eye of Winter Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|18",
+      "text": "+3 to Level of all Eye of Winter Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|155",
+      "text": "+2 to Level of all Falling Thunder Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|155",
+      "text": "+3 to Level of all Falling Thunder Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|189",
+      "text": "+2 to Level of all Fangs of Frost Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|189",
+      "text": "+3 to Level of all Fangs of Frost Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|243",
+      "text": "+2 to Level of all Feral Invocation Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|243",
+      "text": "+3 to Level of all Feral Invocation Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|225",
+      "text": "+2 to Level of all Ferocious Roar Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|225",
+      "text": "+3 to Level of all Ferocious Roar Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|57",
+      "text": "+2 to Level of all Fireball Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|57",
+      "text": "+3 to Level of all Fireball Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|29",
+      "text": "+2 to Level of all Firestorm Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|29",
+      "text": "+3 to Level of all Firestorm Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|229",
+      "text": "+2 to Level of all Flame Breath Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|229",
+      "text": "+3 to Level of all Flame Breath Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|162",
+      "text": "+2 to Level of all Flame Wall Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|162",
+      "text": "+3 to Level of all Flame Wall Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|15",
+      "text": "+2 to Level of all Flameblast Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|15",
+      "text": "+3 to Level of all Flameblast Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|80",
+      "text": "+2 to Level of all Flammability Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|80",
+      "text": "+3 to Level of all Flammability Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|142",
+      "text": "+2 to Level of all Flash Grenade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|142",
+      "text": "+3 to Level of all Flash Grenade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|13",
+      "text": "+2 to Level of all Flicker Strike Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|13",
+      "text": "+3 to Level of all Flicker Strike Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|207",
+      "text": "+2 to Level of all Forge Hammer Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|207",
+      "text": "+3 to Level of all Forge Hammer Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|206",
+      "text": "+2 to Level of all Fortifying Cry Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|206",
+      "text": "+3 to Level of all Fortifying Cry Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|173",
+      "text": "+2 to Level of all Fragmentation Rounds Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|173",
+      "text": "+3 to Level of all Fragmentation Rounds Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|95",
+      "text": "+2 to Level of all Freezing Mark Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|95",
+      "text": "+3 to Level of all Freezing Mark Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|118",
+      "text": "+2 to Level of all Freezing Salvo Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|118",
+      "text": "+3 to Level of all Freezing Salvo Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|157",
+      "text": "+2 to Level of all Frost Bomb Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|157",
+      "text": "+3 to Level of all Frost Bomb Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|211",
+      "text": "+2 to Level of all Frost Darts Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|211",
+      "text": "+3 to Level of all Frost Darts Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|45",
+      "text": "+2 to Level of all Frost Wall Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|45",
+      "text": "+3 to Level of all Frost Wall Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|140",
+      "text": "+2 to Level of all Frostbolt Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|140",
+      "text": "+3 to Level of all Frostbolt Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|169",
+      "text": "+2 to Level of all Frozen Locus Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|169",
+      "text": "+3 to Level of all Frozen Locus Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|224",
+      "text": "+2 to Level of all Furious Slam Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|224",
+      "text": "+3 to Level of all Furious Slam Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|231",
+      "text": "+2 to Level of all Fury of the Mountain Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|231",
+      "text": "+3 to Level of all Fury of the Mountain Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|117",
+      "text": "+2 to Level of all Galvanic Shards Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|117",
+      "text": "+3 to Level of all Galvanic Shards Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|89",
+      "text": "+2 to Level of all Gas Arrow Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|89",
+      "text": "+3 to Level of all Gas Arrow Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|104",
+      "text": "+2 to Level of all Gas Grenade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|104",
+      "text": "+3 to Level of all Gas Grenade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|28",
+      "text": "+2 to Level of all Gathering Storm Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|28",
+      "text": "+3 to Level of all Gathering Storm Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|124",
+      "text": "+2 to Level of all Ghost Dance Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|124",
+      "text": "+3 to Level of all Ghost Dance Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|93",
+      "text": "+2 to Level of all Glacial Bolt Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|93",
+      "text": "+3 to Level of all Glacial Bolt Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|166",
+      "text": "+2 to Level of all Glacial Cascade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|166",
+      "text": "+3 to Level of all Glacial Cascade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|182",
+      "text": "+2 to Level of all Glacial Lance Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|182",
+      "text": "+3 to Level of all Glacial Lance Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|129",
+      "text": "+2 to Level of all Grim Feast Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|129",
+      "text": "+3 to Level of all Grim Feast Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|40",
+      "text": "+2 to Level of all Hailstorm Rounds Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|40",
+      "text": "+3 to Level of all Hailstorm Rounds Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|23",
+      "text": "+2 to Level of all Hammer of the Gods Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|23",
+      "text": "+3 to Level of all Hammer of the Gods Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|62",
+      "text": "+2 to Level of all Hand of Chayula Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|62",
+      "text": "+3 to Level of all Hand of Chayula Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|120",
+      "text": "+2 to Level of all Herald of Ash Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|120",
+      "text": "+3 to Level of all Herald of Ash Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|186",
+      "text": "+2 to Level of all Herald of Blood Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|186",
+      "text": "+3 to Level of all Herald of Blood Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|199",
+      "text": "+2 to Level of all Herald of Blood Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|199",
+      "text": "+3 to Level of all Herald of Blood Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|121",
+      "text": "+2 to Level of all Herald of Ice Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|121",
+      "text": "+3 to Level of all Herald of Ice Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|75",
+      "text": "+2 to Level of all Herald of Plague Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|75",
+      "text": "+3 to Level of all Herald of Plague Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|122",
+      "text": "+2 to Level of all Herald of Thunder Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|122",
+      "text": "+3 to Level of all Herald of Thunder Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|34",
+      "text": "+2 to Level of all Hexblast Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|34",
+      "text": "+3 to Level of all Hexblast Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|150",
+      "text": "+2 to Level of all High Velocity Rounds Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|150",
+      "text": "+3 to Level of all High Velocity Rounds Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|81",
+      "text": "+2 to Level of all Hypothermia Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|81",
+      "text": "+3 to Level of all Hypothermia Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|153",
+      "text": "+2 to Level of all Ice Nova Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|153",
+      "text": "+3 to Level of all Ice Nova Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|116",
+      "text": "+2 to Level of all Ice Shards Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|116",
+      "text": "+3 to Level of all Ice Shards Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|61",
+      "text": "+2 to Level of all Ice Shot Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|61",
+      "text": "+3 to Level of all Ice Shot Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|103",
+      "text": "+2 to Level of all Ice Strike Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|103",
+      "text": "+3 to Level of all Ice Strike Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|210",
+      "text": "+2 to Level of all Ice-Tipped Arrows Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|210",
+      "text": "+3 to Level of all Ice-Tipped Arrows Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|151",
+      "text": "+2 to Level of all Incendiary Shot Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|151",
+      "text": "+3 to Level of all Incendiary Shot Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|99",
+      "text": "+2 to Level of all Incinerate Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|99",
+      "text": "+3 to Level of all Incinerate Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|137",
+      "text": "+2 to Level of all Infernal Cry Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|137",
+      "text": "+3 to Level of all Infernal Cry Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|205",
+      "text": "+2 to Level of all Iron Ward Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|205",
+      "text": "+3 to Level of all Iron Ward Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|167",
+      "text": "+2 to Level of all Killing Palm Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|167",
+      "text": "+3 to Level of all Killing Palm Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|77",
+      "text": "+2 to Level of all Leap Slam Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|77",
+      "text": "+3 to Level of all Leap Slam Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|156",
+      "text": "+2 to Level of all Lightning Arrow Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|156",
+      "text": "+3 to Level of all Lightning Arrow Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|19",
+      "text": "+2 to Level of all Lightning Conduit Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|19",
+      "text": "+3 to Level of all Lightning Conduit Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|172",
+      "text": "+2 to Level of all Lightning Rod Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|172",
+      "text": "+3 to Level of all Lightning Rod Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|181",
+      "text": "+2 to Level of all Lightning Spear Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|181",
+      "text": "+3 to Level of all Lightning Spear Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|47",
+      "text": "+2 to Level of all Lightning Warp Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|47",
+      "text": "+3 to Level of all Lightning Warp Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|68",
+      "text": "+2 to Level of all Lingering Illusion Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|68",
+      "text": "+3 to Level of all Lingering Illusion Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|244",
+      "text": "+2 to Level of all Living Bomb Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|244",
+      "text": "+3 to Level of all Living Bomb Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|233",
+      "text": "+2 to Level of all Lunar Assault Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|233",
+      "text": "+3 to Level of all Lunar Assault Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|236",
+      "text": "+2 to Level of all Lunar Blessing Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|236",
+      "text": "+3 to Level of all Lunar Blessing Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|126",
+      "text": "+2 to Level of all Magma Barrier Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|126",
+      "text": "+3 to Level of all Magma Barrier Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|27",
+      "text": "+2 to Level of all Magnetic Salvo Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|27",
+      "text": "+3 to Level of all Magnetic Salvo Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|125",
+      "text": "+2 to Level of all Mana Remnants Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|125",
+      "text": "+3 to Level of all Mana Remnants Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|53",
+      "text": "+2 to Level of all Mana Tempest Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|53",
+      "text": "+3 to Level of all Mana Tempest Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|60",
+      "text": "+2 to Level of all Mantra of Destruction Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|60",
+      "text": "+3 to Level of all Mantra of Destruction Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|213",
+      "text": "+2 to Level of all Mirage Archer Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|213",
+      "text": "+3 to Level of all Mirage Archer Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|114",
+      "text": "+2 to Level of all Molten Blast Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|114",
+      "text": "+3 to Level of all Molten Blast Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|212",
+      "text": "+2 to Level of all Mortar Cannon Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|212",
+      "text": "+3 to Level of all Mortar Cannon Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|228",
+      "text": "+2 to Level of all Oil Barrage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|228",
+      "text": "+3 to Level of all Oil Barrage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|54",
+      "text": "+2 to Level of all Oil Grenade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|54",
+      "text": "+3 to Level of all Oil Grenade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|138",
+      "text": "+2 to Level of all Orb of Storms Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|138",
+      "text": "+3 to Level of all Orb of Storms Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|74",
+      "text": "+2 to Level of all Overwhelming Presence Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|74",
+      "text": "+3 to Level of all Overwhelming Presence Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|105",
+      "text": "+2 to Level of all Pain Offering Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|105",
+      "text": "+3 to Level of all Pain Offering Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|112",
+      "text": "+2 to Level of all Perfect Strike Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|112",
+      "text": "+3 to Level of all Perfect Strike Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|175",
+      "text": "+2 to Level of all Permafrost Bolts Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|175",
+      "text": "+3 to Level of all Permafrost Bolts Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|123",
+      "text": "+2 to Level of all Plague Bearer Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|123",
+      "text": "+3 to Level of all Plague Bearer Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|25",
+      "text": "+2 to Level of all Plasma Blast Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|25",
+      "text": "+3 to Level of all Plasma Blast Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|171",
+      "text": "+2 to Level of all Poisonburst Arrow Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|171",
+      "text": "+3 to Level of all Poisonburst Arrow Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|221",
+      "text": "+2 to Level of all Pounce Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|221",
+      "text": "+3 to Level of all Pounce Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|188",
+      "text": "+2 to Level of all Primal Strikes Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|188",
+      "text": "+3 to Level of all Primal Strikes Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|90",
+      "text": "+2 to Level of all Profane Ritual Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|90",
+      "text": "+3 to Level of all Profane Ritual Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|127",
+      "text": "+2 to Level of all Raging Spirits Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|127",
+      "text": "+3 to Level of all Raging Spirits Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|48",
+      "text": "+2 to Level of all Rain of Arrows Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|48",
+      "text": "+3 to Level of all Rain of Arrows Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|97",
+      "text": "+2 to Level of all Raise Zombie Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|97",
+      "text": "+3 to Level of all Raise Zombie Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|191",
+      "text": "+2 to Level of all Rake Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|191",
+      "text": "+3 to Level of all Rake Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|222",
+      "text": "+2 to Level of all Rampage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|222",
+      "text": "+3 to Level of all Rampage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|176",
+      "text": "+2 to Level of all Rapid Assault Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|176",
+      "text": "+3 to Level of all Rapid Assault Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|115",
+      "text": "+2 to Level of all Rapid Shot Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|115",
+      "text": "+3 to Level of all Rapid Shot Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|204",
+      "text": "+2 to Level of all Ravenous Swarm Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|204",
+      "text": "+3 to Level of all Ravenous Swarm Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|9",
+      "text": "+2 to Level of all Reaper's Invocation Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|9",
+      "text": "+3 to Level of all Reaper's Invocation Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|113",
+      "text": "+2 to Level of all Resonating Shield Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|113",
+      "text": "+3 to Level of all Resonating Shield Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|217",
+      "text": "+2 to Level of all Rolling Magma Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|217",
+      "text": "+3 to Level of all Rolling Magma Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|164",
+      "text": "+2 to Level of all Rolling Slam Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|164",
+      "text": "+3 to Level of all Rolling Slam Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|10",
+      "text": "+2 to Level of all Sacrifice Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|10",
+      "text": "+3 to Level of all Sacrifice Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|240",
+      "text": "+2 to Level of all Savage Fury Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|240",
+      "text": "+3 to Level of all Savage Fury Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|130",
+      "text": "+2 to Level of all Scavenged Plating Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|130",
+      "text": "+3 to Level of all Scavenged Plating Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|33",
+      "text": "+2 to Level of all Seismic Cry Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|33",
+      "text": "+3 to Level of all Seismic Cry Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|73",
+      "text": "+2 to Level of all Shard Scavenger Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|73",
+      "text": "+3 to Level of all Shard Scavenger Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|38",
+      "text": "+2 to Level of all Shattering Palm Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|38",
+      "text": "+3 to Level of all Shattering Palm Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|133",
+      "text": "+2 to Level of all Shield Charge Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|133",
+      "text": "+3 to Level of all Shield Charge Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|91",
+      "text": "+2 to Level of all Shield Wall Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|91",
+      "text": "+3 to Level of all Shield Wall Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|41",
+      "text": "+2 to Level of all Shockburst Rounds Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|41",
+      "text": "+3 to Level of all Shockburst Rounds Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|42",
+      "text": "+2 to Level of all Shockchain Arrow Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|42",
+      "text": "+3 to Level of all Shockchain Arrow Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|136",
+      "text": "+2 to Level of all Shockwave Totem Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|136",
+      "text": "+3 to Level of all Shockwave Totem Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|51",
+      "text": "+2 to Level of all Siege Ballista Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|51",
+      "text": "+3 to Level of all Siege Ballista Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|24",
+      "text": "+2 to Level of all Siege Cascade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|24",
+      "text": "+3 to Level of all Siege Cascade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|214",
+      "text": "+2 to Level of all Siphon Elements Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|214",
+      "text": "+3 to Level of all Siphon Elements Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|88",
+      "text": "+2 to Level of all Siphoning Strike Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|88",
+      "text": "+3 to Level of all Siphoning Strike Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|141",
+      "text": "+2 to Level of all Skeletal Arsonist Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|141",
+      "text": "+3 to Level of all Skeletal Arsonist Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|16",
+      "text": "+2 to Level of all Skeletal Brute Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|16",
+      "text": "+3 to Level of all Skeletal Brute Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|17",
+      "text": "+2 to Level of all Skeletal Cleric Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|17",
+      "text": "+3 to Level of all Skeletal Cleric Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|101",
+      "text": "+2 to Level of all Skeletal Frost Mage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|101",
+      "text": "+3 to Level of all Skeletal Frost Mage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|50",
+      "text": "+2 to Level of all Skeletal Reaver Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|50",
+      "text": "+3 to Level of all Skeletal Reaver Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|160",
+      "text": "+2 to Level of all Skeletal Sniper Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|160",
+      "text": "+3 to Level of all Skeletal Sniper Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|161",
+      "text": "+2 to Level of all Skeletal Sniper Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|161",
+      "text": "+3 to Level of all Skeletal Sniper Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|32",
+      "text": "+2 to Level of all Skeletal Storm Mage Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|32",
+      "text": "+3 to Level of all Skeletal Storm Mage Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|111",
+      "text": "+2 to Level of all Snap Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|111",
+      "text": "+3 to Level of all Snap Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|147",
+      "text": "+2 to Level of all Snipe Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|147",
+      "text": "+3 to Level of all Snipe Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|79",
+      "text": "+2 to Level of all Sniper's Mark Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|79",
+      "text": "+3 to Level of all Sniper's Mark Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|109",
+      "text": "+2 to Level of all Solar Orb Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|109",
+      "text": "+3 to Level of all Solar Orb Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|22",
+      "text": "+2 to Level of all Soul Offering Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|22",
+      "text": "+3 to Level of all Soul Offering Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|154",
+      "text": "+2 to Level of all Spark Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|154",
+      "text": "+3 to Level of all Spark Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|194",
+      "text": "+2 to Level of all Spear of Solaris Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|194",
+      "text": "+3 to Level of all Spear of Solaris Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|180",
+      "text": "+2 to Level of all Spearfield Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|180",
+      "text": "+3 to Level of all Spearfield Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|226",
+      "text": "+2 to Level of all Spell Totem Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|226",
+      "text": "+3 to Level of all Spell Totem Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|20",
+      "text": "+2 to Level of all Spiral Volley Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|20",
+      "text": "+3 to Level of all Spiral Volley Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|143",
+      "text": "+2 to Level of all Staggering Palm Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|143",
+      "text": "+3 to Level of all Staggering Palm Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|39",
+      "text": "+2 to Level of all Stampede Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|39",
+      "text": "+3 to Level of all Stampede Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|195",
+      "text": "+2 to Level of all Storm Lance Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|195",
+      "text": "+3 to Level of all Storm Lance Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|94",
+      "text": "+2 to Level of all Storm Wave Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|94",
+      "text": "+3 to Level of all Storm Wave Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|59",
+      "text": "+2 to Level of all Stormblast Bolts Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|59",
+      "text": "+3 to Level of all Stormblast Bolts Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|146",
+      "text": "+2 to Level of all Stormcaller Arrow Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|146",
+      "text": "+3 to Level of all Stormcaller Arrow Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|200",
+      "text": "+2 to Level of all Summon Spectre Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|200",
+      "text": "+3 to Level of all Summon Spectre Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|49",
+      "text": "+2 to Level of all Sunder Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|49",
+      "text": "+3 to Level of all Sunder Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|36",
+      "text": "+2 to Level of all Supercharged Slam Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|36",
+      "text": "+3 to Level of all Supercharged Slam Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|193",
+      "text": "+2 to Level of all Tamed Companion Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|193",
+      "text": "+3 to Level of all Tamed Companion Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|201",
+      "text": "+2 to Level of all Tamed Companion Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|201",
+      "text": "+3 to Level of all Tamed Companion Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|144",
+      "text": "+2 to Level of all Tempest Bell Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|144",
+      "text": "+3 to Level of all Tempest Bell Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|106",
+      "text": "+2 to Level of all Tempest Flurry Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|106",
+      "text": "+3 to Level of all Tempest Flurry Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|14",
+      "text": "+2 to Level of all Temporal Chains Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|14",
+      "text": "+3 to Level of all Temporal Chains Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|235",
+      "text": "+2 to Level of all Thrashing Vines Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|235",
+      "text": "+3 to Level of all Thrashing Vines Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|185",
+      "text": "+2 to Level of all Thunderous Leap Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|185",
+      "text": "+3 to Level of all Thunderous Leap Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|223",
+      "text": "+2 to Level of all Thunderstorm Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|223",
+      "text": "+3 to Level of all Thunderstorm Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|71",
+      "text": "+2 to Level of all Time of Need Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|71",
+      "text": "+3 to Level of all Time of Need Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|44",
+      "text": "+2 to Level of all Tornado Shot Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|44",
+      "text": "+3 to Level of all Tornado Shot Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|218",
+      "text": "+2 to Level of all Tornado Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|218",
+      "text": "+3 to Level of all Tornado Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|209",
+      "text": "+2 to Level of all Toxic Domain Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|209",
+      "text": "+3 to Level of all Toxic Domain Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|108",
+      "text": "+2 to Level of all Toxic Growth Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|108",
+      "text": "+3 to Level of all Toxic Growth Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|198",
+      "text": "+2 to Level of all Trail of Caltrops Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|198",
+      "text": "+3 to Level of all Trail of Caltrops Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|197",
+      "text": "+2 to Level of all Trinity Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|197",
+      "text": "+3 to Level of all Trinity Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|183",
+      "text": "+2 to Level of all Twister Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|183",
+      "text": "+3 to Level of all Twister Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|170",
+      "text": "+2 to Level of all Unearth Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|170",
+      "text": "+3 to Level of all Unearth Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|152",
+      "text": "+2 to Level of all Vaulting Impact Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|152",
+      "text": "+3 to Level of all Vaulting Impact Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|148",
+      "text": "+2 to Level of all Vine Arrow Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|148",
+      "text": "+3 to Level of all Vine Arrow Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|52",
+      "text": "+2 to Level of all Volcanic Fissure Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|52",
+      "text": "+3 to Level of all Volcanic Fissure Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|219",
+      "text": "+2 to Level of all Volcano Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|219",
+      "text": "+3 to Level of all Volcano Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|87",
+      "text": "+2 to Level of all Voltaic Grenade Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|87",
+      "text": "+3 to Level of all Voltaic Grenade Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|96",
+      "text": "+2 to Level of all Voltaic Mark Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|96",
+      "text": "+3 to Level of all Voltaic Mark Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|83",
+      "text": "+2 to Level of all Vulnerability Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|83",
+      "text": "+3 to Level of all Vulnerability Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|241",
+      "text": "+2 to Level of all Walking Calamity Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|241",
+      "text": "+3 to Level of all Walking Calamity Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|131",
+      "text": "+2 to Level of all War Banner Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|131",
+      "text": "+3 to Level of all War Banner Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|85",
+      "text": "+2 to Level of all Wave of Frost Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|85",
+      "text": "+3 to Level of all Wave of Frost Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|35",
+      "text": "+2 to Level of all Whirling Assault Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|35",
+      "text": "+3 to Level of all Whirling Assault Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|179",
+      "text": "+2 to Level of all Whirling Slash Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|179",
+      "text": "+3 to Level of all Whirling Slash Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|187",
+      "text": "+2 to Level of all Whirlwind Lance Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|187",
+      "text": "+3 to Level of all Whirlwind Lance Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|102",
+      "text": "+2 to Level of all Wind Blast Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|102",
+      "text": "+3 to Level of all Wind Blast Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|128",
+      "text": "+2 to Level of all Wind Dancer Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|128",
+      "text": "+3 to Level of all Wind Dancer Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|190",
+      "text": "+2 to Level of all Wind Serpent's Fury Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|190",
+      "text": "+3 to Level of all Wind Serpent's Fury Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|227",
+      "text": "+2 to Level of all Wing Blast Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|227",
+      "text": "+3 to Level of all Wing Blast Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|132",
+      "text": "+2 to Level of all Withering Presence Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|132",
+      "text": "+3 to Level of all Withering Presence Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    },
+    {
+      "statId": "explicit.stat_448592698|220",
+      "text": "+2 to Level of all Wolf Pack Skills",
+      "enumerateOptions": false,
+      "min": 2,
+      "max": 2
+    },
+    {
+      "statId": "explicit.stat_448592698|220",
+      "text": "+3 to Level of all Wolf Pack Skills",
+      "enumerateOptions": false,
+      "min": 3,
+      "max": 3
+    }
+  ]
+}

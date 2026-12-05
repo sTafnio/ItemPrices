@@ -17,34 +17,20 @@ public interface IPoeNinjaService
         IEnumerable<string>? types = null);
 }
 
-public sealed class PoeNinjaService(PoEApiConfig config) : IPoeNinjaService
+/// <param name="proxy">The WireGuard tunnel's SOCKS5 proxy, or null to connect directly.</param>
+public sealed class PoeNinjaService(PoEApiConfig config, IWebProxy? proxy = null) : IPoeNinjaService
 {
-    private readonly HttpClient _client = CreateClient(config);
+    private readonly HttpClient _client = CreateClient(config, proxy);
 
-    private static HttpClient CreateClient(PoEApiConfig config)
+    private static HttpClient CreateClient(PoEApiConfig config, IWebProxy? proxy)
     {
         // Force IPv4 to avoid VPN/IPv6 routing issues (Error 10049)
         var handler = new SocketsHttpHandler
         {
+            Proxy = proxy,
+            UseProxy = true,
             AutomaticDecompression = System.Net.DecompressionMethods.All,
-            ConnectCallback = async (context, cancellationToken) =>
-            {
-                // Force DNS resolution to IPv4
-                var entry = await Dns.GetHostEntryAsync(context.DnsEndPoint.Host, System.Net.Sockets.AddressFamily.InterNetwork, cancellationToken);
-                var socket = new Socket(System.Net.Sockets.AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-                socket.NoDelay = true;
-
-                try
-                {
-                    await socket.ConnectAsync(entry.AddressList, context.DnsEndPoint.Port, cancellationToken);
-                    return new NetworkStream(socket, ownsSocket: true);
-                }
-                catch
-                {
-                    socket.Dispose();
-                    throw;
-                }
-            }
+            ConnectCallback = Ipv4Connect.CallbackAsync
         };
 
         var client = new HttpClient(handler);
@@ -62,8 +48,8 @@ public sealed class PoeNinjaService(PoEApiConfig config) : IPoeNinjaService
         {
             url = version switch
             {
-                GameVersion.Poe1 => $"https://poe.ninja/poe1/api/economy/exchange/current/overview?league={league}&type=Currency",
-                GameVersion.Poe2 => $"https://poe.ninja/poe2/api/economy/exchange/current/overview?league={league}&type=Currency",
+                GameVersion.Poe1 => $"https://poe.ninja/poe1/api/economy/exchange/current/overview?league={Uri.EscapeDataString(league)}&type=Currency",
+                GameVersion.Poe2 => $"https://poe.ninja/poe2/api/economy/exchange/current/overview?league={Uri.EscapeDataString(league)}&type=Currency",
                 _ => throw new ArgumentOutOfRangeException(nameof(version))
             };
 
@@ -408,6 +394,21 @@ public sealed class CurrencyRates
             return null;
 
         return amount * currencyInChaos / divineInChaos;
+    }
+
+    /// <summary>
+    /// A divine amount expressed in <paramref name="toCurrency"/>, the inverse of <see cref="ConvertToDivine"/>.
+    /// Null without a rate for both.
+    /// </summary>
+    public decimal? FromDivine(decimal divine, string toCurrency)
+    {
+        if (!_rates.TryGetValue(toCurrency, out var currencyRate) || currencyRate <= 0)
+            return null;
+
+        if (!_rates.TryGetValue("divine", out var divineRate) || divineRate <= 0)
+            return null;
+
+        return divine * divineRate / currencyRate;
     }
 
     public decimal GetDivineRate() =>

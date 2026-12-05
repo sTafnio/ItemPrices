@@ -7,12 +7,23 @@ using ItemPrices.Services;
 try
 {
     var config = await PoEApiConfig.LoadAsync();
-    using var api = new PoEApiClient(config);
+
+    // A WireGuard .conf next to appsettings.json routes all traffic through wireproxy; no .conf means
+    // a direct connection. Start it before any client exists, so nothing can go out directly first.
+    using var tunnel = await WireGuardTunnel.StartIfConfiguredAsync(config);
+    using var api = new PoEApiClient(config, tunnel?.Proxy);
     var statsService = new TradeStatsService();
-    var ninjaService = new PoeNinjaService(config);
+    var ninjaService = new PoeNinjaService(config, tunnel?.Proxy);
     var searchService = new SearchService(api, statsService, config.ActualMaxFiltersPerSearch);
 
-    await RunMenuAsync(config, api, searchService, ninjaService, statsService);
+    await RunMenuAsync(config, api, searchService, ninjaService, statsService, tunnel);
+}
+catch (WireGuardTunnelException ex)
+{
+    // A tunnel was asked for and can't run: stop rather than connect directly.
+    Console.WriteLine($"\n{ex.Message}");
+    Console.WriteLine("\nPress any key to exit...");
+    SafeReadKey();
 }
 catch (Exception ex)
 {
@@ -27,22 +38,31 @@ static async Task RunMenuAsync(
     PoEApiClient api,
     SearchService searchService,
     IPoeNinjaService ninjaService,
-    TradeStatsService statsService)
+    TradeStatsService statsService,
+    WireGuardTunnel? tunnel)
 {
     while (true)
     {
         SafeClear();
-        Console.WriteLine("PoE Trade Tool\n");
+        Console.WriteLine("PoE Trade Tool");
+        Console.WriteLine(tunnel is null
+            ? "Connection: direct (put a WireGuard .conf next to appsettings.json to tunnel)"
+            : $"Connection: WireGuard via {Path.GetFileName(tunnel.ConfigPath)}, exit IP {tunnel.ExitIp}");
+        Console.WriteLine($"Leagues:    PoE1 {config.League} | PoE2 {config.LeagueFor(GameVersion.Poe2)}\n");
         Console.WriteLine("Select game version:");
         Console.WriteLine("  1. Path of Exile 1");
         Console.WriteLine("  2. Path of Exile 2");
         Console.WriteLine("  3. Run Verification Tests");
         Console.WriteLine("  4. Update Trade Stat JSON Files");
+        Console.WriteLine("  5. Settings (leagues, cookies, user agent)");
         Console.WriteLine("  0. Exit\n");
         Console.Write("Choice: ");
 
         var choice = Console.ReadLine();
         if (choice == "0") return;
+
+        // wireproxy may have died since the last action; bring it back before anything connects.
+        if (tunnel is not null) await tunnel.EnsureRunningAsync();
 
         if (choice == "3")
         {
@@ -53,6 +73,12 @@ static async Task RunMenuAsync(
         if (choice == "4")
         {
             await RunUpdateStatsAsync(api);
+            continue;
+        }
+
+        if (choice == "5")
+        {
+            config = await RunSettingsAsync(config, api);
             continue;
         }
 
@@ -70,26 +96,33 @@ static async Task RunMenuAsync(
             continue;
         }
 
-        // PoE1 has two modes: the regular item search, and the Foulborn verified price check.
-        // The Foulborn mode uses poe.ninja to shortlist, then confirms prices on trade, so it
-        // needs a valid session but no stats file (it searches by poe.ninja's resolved stat IDs).
+        // Besides the regular item search, each game has price checks that need a valid session but no
+        // stats file. The Foulborn check (PoE1) shortlists on poe.ninja and searches by the stat IDs it
+        // resolves; the combination price check searches by the IDs baked into its item configs.
+        SafeClear();
+        Console.WriteLine($"Path of Exile {(version == GameVersion.Poe1 ? 1 : 2)}\n");
+        Console.WriteLine("  1. Item price search (combined trade URLs)");
         if (version == GameVersion.Poe1)
         {
-            SafeClear();
-            Console.WriteLine("Path of Exile 1\n");
-            Console.WriteLine("  1. Item price search (combined trade URLs)");
             Console.WriteLine("  2. Foulborn verified price check (poe.ninja shortlist + trade)");
-            Console.WriteLine("  0. Back\n");
-            Console.Write("Choice: ");
-            var mode = Console.ReadLine()?.Trim();
-
-            if (mode == "2")
-            {
-                await RunFoulbornOverviewAsync(config, api, searchService, ninjaService);
-                continue;
-            }
-            if (mode != "1") continue; // back or invalid -> main menu
         }
+        var combinationChoice = version == GameVersion.Poe1 ? "3" : "2";
+        Console.WriteLine($"  {combinationChoice}. Combination price check (prices every mod combination, e.g. Split Personality)");
+        Console.WriteLine("  0. Back\n");
+        Console.Write("Choice: ");
+        var mode = Console.ReadLine()?.Trim();
+
+        if (version == GameVersion.Poe1 && mode == "2")
+        {
+            await RunFoulbornOverviewAsync(config, api, searchService, ninjaService);
+            continue;
+        }
+        if (mode == combinationChoice)
+        {
+            await RunCombinationPriceCheckAsync(config, api, searchService, ninjaService, version.Value);
+            continue;
+        }
+        if (mode != "1") continue; // back or invalid -> main menu
 
         // Verify the dynamic stats file exists before entering search routine
         var statsFileName = version.Value switch
@@ -115,7 +148,16 @@ static async Task RunMenuAsync(
         api.SetGameVersion(version.Value);
         statsService.SetGameVersion(version.Value);
 
-        var configs = ItemRegistry.GetAll(version.Value);
+        if (version == GameVersion.Poe2 && string.IsNullOrWhiteSpace(config.LeaguePoe2))
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"\n[WARNING] 'leaguePoe2' is not set in appsettings.json; using league '{config.League}' for PoE2.");
+            Console.WriteLine("          PoE1 and PoE2 leagues run concurrently under different names. Set 'leaguePoe2' to the current PoE2 league.");
+            Console.ResetColor();
+        }
+
+        // Items priced by mod combination can't go in the combined OR search; the combination price check covers them.
+        var configs = ItemRegistry.GetAll(version.Value).Where(c => !c.PricedByCombination).ToArray();
         if (configs.Length == 0)
         {
             Console.WriteLine($"\nNo items configured for {version}.");
@@ -163,8 +205,9 @@ static async Task RunSearchAsync(
     await statsService.EnsureInitializedAsync();
 
     // Fetch currency rates
-    Console.WriteLine($"\nFetching currency rates for {config.League} ({version})...");
-    var rates = await ninjaService.GetCurrencyRatesAsync(config.League, version);
+    var league = config.LeagueFor(version);
+    Console.WriteLine($"\nFetching currency rates for {league} ({version})...");
+    var rates = await ninjaService.GetCurrencyRatesAsync(league, version);
 
     if (rates.Count == 0)
     {
@@ -226,15 +269,16 @@ static async Task RunSearchAsync(
             return;
         }
 
-        // Create combined searches (one set of URLs per distinct constraint group)
+        // Build combined search URLs locally (one set per distinct constraint group). Trade search
+        // IDs are the encoded query, so this costs no search requests.
         Console.WriteLine($"\nTotal: {totalFilters} variations above threshold");
-        Console.WriteLine("Creating search(es)...\n");
+        Console.WriteLine("Building search URL(s)...\n");
 
         var urls = new List<string>();
         foreach (var (constraints, filters) in filtersByConstraint)
         {
-            urls.AddRange(await searchService.CreateCombinedSearchesAsync(
-                filters, constraints, config.ActualMaxFiltersPerSearch, cts.Token));
+            urls.AddRange(searchService.BuildCombinedSearchUrls(
+                filters, constraints, config.ActualMaxFiltersPerSearch));
         }
 
         foreach (var url in urls)
@@ -242,7 +286,7 @@ static async Task RunSearchAsync(
             Console.WriteLine($"Search: {url}");
         }
 
-        Console.WriteLine($"\nCreated {urls.Count} search(es). Press any key...");
+        Console.WriteLine($"\nBuilt {urls.Count} search URL(s). Press any key...");
         SafeReadKey();
     }
     finally
@@ -295,8 +339,9 @@ static async Task RunFoulbornOverviewAsync(
     }
     if (threshold <= 0) threshold = 1m;
 
-    Console.WriteLine($"\nFetching poe.ninja shortlist for {config.League}...");
-    var groups = await ninjaService.GetFoulbornOverviewAsync(config.League, GameVersion.Poe1, types);
+    var league = config.LeagueFor(GameVersion.Poe1);
+    Console.WriteLine($"\nFetching poe.ninja shortlist for {league}...");
+    var groups = await ninjaService.GetFoulbornOverviewAsync(league, GameVersion.Poe1, types);
     if (groups.Count == 0)
     {
         Console.WriteLine("\nNo Foulborn variants found. Press any key...");
@@ -304,8 +349,8 @@ static async Task RunFoulbornOverviewAsync(
         return;
     }
 
-    Console.WriteLine($"Fetching currency rates for {config.League}...");
-    var rates = await ninjaService.GetCurrencyRatesAsync(config.League, GameVersion.Poe1);
+    Console.WriteLine($"Fetching currency rates for {league}...");
+    var rates = await ninjaService.GetCurrencyRatesAsync(league, GameVersion.Poe1);
     if (rates.Count == 0)
     {
         Console.WriteLine("Could not fetch rates. Press any key...");
@@ -460,6 +505,126 @@ static async Task RunFoulbornOverviewAsync(
     SafeReadKey();
 }
 
+static async Task RunCombinationPriceCheckAsync(
+    PoEApiConfig config,
+    PoEApiClient api,
+    SearchService searchService,
+    IPoeNinjaService ninjaService,
+    GameVersion version)
+{
+    SafeClear();
+    Console.WriteLine("Combination Price Check\n");
+
+    // Items opt in with "modsPerItem" in their Data/*.json: every combination of that many of their
+    // mods gets its own search, so the list stays to small, combination-priced items.
+    var items = ItemRegistry.GetAll(version).Where(c => c.ModsPerItem is > 0).ToList();
+    if (items.Count == 0)
+    {
+        Console.WriteLine($"No {version} item sets \"modsPerItem\" in its Data file. Press any key...");
+        SafeReadKey();
+        return;
+    }
+
+    var item = items[0];
+    if (items.Count > 1)
+    {
+        for (var i = 0; i < items.Count; i++)
+        {
+            Console.WriteLine($"  {i + 1}. {items[i].Name} ({SearchService.CombinationCount(items[i])} combinations)");
+        }
+        Console.Write("\nChoice: ");
+        if (!int.TryParse(Console.ReadLine()?.Trim(), out var pick) || pick < 1 || pick > items.Count) return;
+        item = items[pick - 1];
+    }
+
+    var count = SearchService.CombinationCount(item);
+    var league = config.LeagueFor(version);
+    Console.WriteLine($"{item.Name}: {item.ModsPerItem} of {item.Patterns.Length} mods per item, {count} combinations, league {league}.");
+    Console.WriteLine("One search per combination, paced by the trade site's rate limit, so this can take a few minutes.");
+    Console.WriteLine("Ctrl+C stops early and shows what was priced so far.\n");
+
+    Console.WriteLine($"Fetching currency rates for {league}...");
+    var rates = await ninjaService.GetCurrencyRatesAsync(league, version);
+    if (rates.Count == 0)
+    {
+        Console.WriteLine("Could not fetch rates. Press any key...");
+        SafeReadKey();
+        return;
+    }
+
+    api.SetGameVersion(version);
+
+    using var cts = new CancellationTokenSource();
+    ConsoleCancelEventHandler onCancel = (_, e) =>
+    {
+        if (!cts.IsCancellationRequested)
+        {
+            e.Cancel = true;
+            cts.Cancel();
+            Console.WriteLine("\n[CANCEL] Stopping after the current request...");
+        }
+    };
+    Console.CancelKeyPress += onCancel;
+
+    var results = new List<CombinationPrice>();
+    try
+    {
+        await foreach (var result in searchService.PriceCombinationsAsync(item, rates, cts.Token))
+        {
+            results.Add(result);
+            Console.WriteLine($"  [{results.Count,3}/{count}] {FormatPriceCell(result, result.Cheapest, rates),10}  {string.Join(", ", result.Mods)}");
+        }
+    }
+    catch (OperationCanceledException)
+    {
+        // Fall through and show what was priced.
+    }
+    finally
+    {
+        Console.CancelKeyPress -= onCancel;
+    }
+
+    if (results.Count == 0)
+    {
+        Console.WriteLine("\nNothing was priced. Press any key...");
+        SafeReadKey();
+        return;
+    }
+
+    // Priciest first by the cheapest listing (what one costs right now), then by the median;
+    // none listed, then failed, last.
+    var ordered = results
+        .OrderByDescending(r => r.Cheapest ?? -1m)
+        .ThenByDescending(r => r.Median ?? -1m)
+        .ThenBy(r => r.Failed)
+        .ToList();
+
+    Console.WriteLine($"\n{item.Name}, {league}: {results.Count}/{count} combinations, priciest first.");
+    Console.WriteLine("Instant-buyout listings. Median is of the 10 cheapest; listed caps at 100.\n");
+    Console.WriteLine($"  {"#",3}  {"cheapest",10}  {"median",10}  {"listed",6}  combination");
+    for (var i = 0; i < ordered.Count; i++)
+    {
+        var r = ordered[i];
+        var listed = r.Failed ? "failed" : r.Listings >= 100 ? "100+" : r.Listings.ToString(CultureInfo.InvariantCulture);
+        Console.WriteLine($"  {i + 1,3}  {FormatPriceCell(r, r.Cheapest, rates),10}  {FormatPriceCell(r, r.Median, rates),10}  {listed,6}  {string.Join(", ", r.Mods)}");
+    }
+
+    Console.WriteLine("\nPress any key...");
+    SafeReadKey();
+}
+
+// A price for the combination table: divine from 1 div up, chaos below that, which reads better than
+// "0.02 div". Chaos in PoE2 too: cheap PoE2 listings are mostly priced in chaos (Forbidden Rites,
+// 2026-11-15), and 1 chaos there is ~56 exalted, so exalted would turn "1 chaos" into "56.3 ex".
+static string FormatPriceCell(CombinationPrice result, decimal? divine, CurrencyRates rates)
+{
+    if (result.Failed) return "?";
+    if (divine is not { } d) return "-";
+    if (d >= 1m) return $"{d:F2} div";
+
+    return rates.FromDivine(d, "chaos") is { } chaos ? $"{chaos:0.#} c" : $"{d:F2} div";
+}
+
 static List<ItemSearchConfig> SelectConfigs(ItemSearchConfig[] configs)
 {
     Console.Write("Include all? (y/n): ");
@@ -576,6 +741,37 @@ static async Task RunTestsAsync(PoEApiConfig config, TradeStatsService statsServ
         Assert(json.Contains("misc_filters") && json.Contains("corrupted"), $"{ver}: corrupted constraint serialized");
     }
 
+    // 4. Validate every baked stat ID against the downloaded stats files. GGG renumbers/splits stats
+    //    between leagues; run this after menu option 4 on league day to catch silently dead patterns.
+    Console.WriteLine("\n--- 4. Validating config stat IDs against stats files ---");
+    foreach (var ver in new[] { GameVersion.Poe1, GameVersion.Poe2 })
+    {
+        var statsFile = ver == GameVersion.Poe1 ? "stats-poe1.json" : "stats-poe2.json";
+        if (AppPaths.FindExisting(statsFile) is null)
+        {
+            Console.ForegroundColor = ConsoleColor.Yellow;
+            Console.WriteLine($"[SKIP] {statsFile} not found (download it with menu option 4).");
+            Console.ResetColor();
+            continue;
+        }
+
+        foreach (var cfg in ItemRegistry.GetAll(ver))
+        {
+            var ids = cfg.Patterns.Where(p => p.StatId is not null).Select(p => p.StatId!).Distinct().ToList();
+            var unknown = await statsService.UnknownStatIdsAsync(ver, ids);
+            Assert(unknown.Count == 0, $"{ver} {cfg.Name}: {ids.Count - unknown.Count}/{ids.Count} stat IDs present in {statsFile}");
+            foreach (var id in unknown.Take(10))
+            {
+                var label = cfg.Patterns.First(p => p.StatId == id).Text;
+                Console.WriteLine($"         missing: {id}  ({label})");
+            }
+            if (unknown.Count > 10)
+            {
+                Console.WriteLine($"         ... and {unknown.Count - 10} more");
+            }
+        }
+    }
+
     Console.WriteLine($"\n=== Test Results: {passed} passed, {failed} failed ===");
     if (failed > 0)
     {
@@ -591,6 +787,160 @@ static async Task RunTestsAsync(PoEApiConfig config, TradeStatsService statsServ
 
     Console.WriteLine("\nPress any key to continue...");
     SafeReadKey();
+}
+
+// --- Settings menu ---------------------------------------------------------------
+// Edits the live appsettings.json (the one this run loaded) and applies the change to the trade
+// client right away. The parsing lives in Core/SettingsInput.cs.
+
+static async Task<PoEApiConfig> RunSettingsAsync(PoEApiConfig config, PoEApiClient api)
+{
+    while (true)
+    {
+        SafeClear();
+        Console.WriteLine("=== Settings ===");
+        Console.WriteLine($"Saved to {config.FilePath}\n");
+        Console.WriteLine($"  1. PoE1 league    {config.League}");
+        Console.WriteLine($"  2. PoE2 league    {(string.IsNullOrWhiteSpace(config.LeaguePoe2) ? "(not set: uses the PoE1 league)" : config.LeaguePoe2)}");
+        Console.WriteLine($"  3. POESESSID      {SettingsInput.Mask(config.SessionId)}");
+        Console.WriteLine($"  4. cf_clearance   {SettingsInput.Mask(config.CfClearance)}");
+        Console.WriteLine($"  5. User-Agent     {config.UserAgent}");
+        Console.WriteLine("  6. Check login (does the trade site see this account as logged in?)");
+        Console.WriteLine("  0. Back\n");
+        Console.Write("Choice: ");
+
+        PoEApiConfig? updated;
+        switch (Console.ReadLine()?.Trim())
+        {
+            case "1": updated = await PickLeagueAsync(config, api, GameVersion.Poe1); break;
+            case "2": updated = await PickLeagueAsync(config, api, GameVersion.Poe2); break;
+            case "3": updated = EditCookies(config, SettingsInput.SessionCookie); break;
+            case "4": updated = EditCookies(config, SettingsInput.ClearanceCookie); break;
+            case "5": updated = EditUserAgent(config); break;
+            case "6":
+                await ReportLoginAsync(api);
+                Console.WriteLine("\nPress any key...");
+                SafeReadKey();
+                continue;
+            case "0" or "" or null: return config;
+            default: continue;
+        }
+
+        if (updated is null || updated == config)
+        {
+            Console.WriteLine("\nNothing changed. Press any key...");
+            SafeReadKey();
+            continue;
+        }
+
+        try
+        {
+            await updated.SaveAsync();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            Console.WriteLine($"\n[ERROR] Couldn't save {updated.FilePath}: {ex.Message}");
+            Console.WriteLine("Nothing changed. Press any key...");
+            SafeReadKey();
+            continue;
+        }
+
+        var identityChanged = updated.SessionId != config.SessionId
+                              || updated.CfClearance != config.CfClearance
+                              || updated.UserAgent != config.UserAgent;
+        api.ApplyConfig(updated);
+        config = updated;
+        Console.WriteLine("\nSaved. It applies right away, no restart needed.");
+        if (identityChanged) await ReportLoginAsync(api);
+        Console.WriteLine("\nPress any key...");
+        SafeReadKey();
+    }
+}
+
+static async Task ReportLoginAsync(PoEApiClient api)
+{
+    Console.WriteLine("\nChecking the login with the trade site (one search request)...");
+    var (state, detail) = await api.CheckLoginAsync();
+    Console.WriteLine(state switch
+    {
+        LoginState.LoggedIn => "Logged in: the trade site sees this account (full filter limits).",
+        LoginState.Anonymous => "NOT logged in: the trade site treats these cookies as anonymous. The POESESSID has expired\n" +
+                                "or been logged out. Log into this tool's account again and paste the new POESESSID (option 3).",
+        _ => $"Couldn't check: {detail}"
+    });
+}
+
+static async Task<PoEApiConfig?> PickLeagueAsync(PoEApiConfig config, PoEApiClient api, GameVersion version)
+{
+    var game = version == GameVersion.Poe1 ? "PoE1" : "PoE2";
+    var current = version == GameVersion.Poe1 ? config.League : config.LeaguePoe2;
+
+    SafeClear();
+    Console.WriteLine($"=== {game} league ===\n");
+    Console.WriteLine("Fetching the active leagues from the trade site...\n");
+    var leagues = await api.GetLeaguesAsync(version) ?? [];
+
+    if (leagues.Count == 0)
+    {
+        Console.WriteLine("Couldn't get the league list. You can still type the name (it's case-sensitive).");
+    }
+    else
+    {
+        for (var i = 0; i < leagues.Count; i++)
+            Console.WriteLine($"  {i + 1}. {leagues[i]}{(leagues[i] == current ? "   <- current" : "")}");
+
+        if (!string.IsNullOrWhiteSpace(current) && !leagues.Contains(current))
+            Console.WriteLine($"\nCurrent: {current} (not in the active list, so it has probably ended)");
+    }
+
+    Console.WriteLine("\nEnter a number, or type a league name. Empty keeps the current one.");
+    Console.Write("League: ");
+    var pick = SettingsInput.ResolveLeague(Console.ReadLine(), leagues);
+    if (pick is null || pick == current) return null;
+
+    if (leagues.Count > 0 && !leagues.Contains(pick))
+        Console.WriteLine($"[WARNING] '{pick}' isn't in the active list. Saving it anyway, in case it isn't live yet.");
+    Console.WriteLine($"{game} league -> {pick}");
+
+    return version == GameVersion.Poe1 ? config with { League = pick } : config with { LeaguePoe2 = pick };
+}
+
+static PoEApiConfig? EditCookies(PoEApiConfig config, string asked)
+{
+    Console.WriteLine($"\nPaste the {asked} value, or the whole Cookie header from DevTools (that sets both");
+    Console.WriteLine("cookies at once). Empty keeps the current value.");
+    Console.Write($"{asked}: ");
+    var input = Console.ReadLine();
+    if (string.IsNullOrWhiteSpace(input)) return null;
+
+    var cookies = SettingsInput.ParseCookies(asked, input);
+    cookies.TryGetValue(SettingsInput.SessionCookie, out var sessionId);
+    cookies.TryGetValue(SettingsInput.ClearanceCookie, out var clearance);
+    if (sessionId is null && clearance is null)
+    {
+        Console.WriteLine("No POESESSID or cf_clearance found in that.");
+        return null;
+    }
+
+    // Masked, but with the length and last characters, so a truncated paste is easy to spot.
+    if (sessionId is not null)
+    {
+        Console.WriteLine($"POESESSID    -> {SettingsInput.Mask(sessionId)}" +
+                          (SettingsInput.LooksLikeSessionId(sessionId) ? "" : "  [WARNING] it's usually 32 hex characters; check the paste"));
+    }
+    if (clearance is not null)
+        Console.WriteLine($"cf_clearance -> {SettingsInput.Mask(clearance)}");
+
+    return config with { SessionId = sessionId ?? config.SessionId, CfClearance = clearance ?? config.CfClearance };
+}
+
+static PoEApiConfig? EditUserAgent(PoEApiConfig config)
+{
+    Console.WriteLine("\nPaste the browser's exact User-Agent (DevTools > Network > any request > Request Headers).");
+    Console.WriteLine("It must be the browser the cf_clearance came from. Empty keeps the current one.");
+    Console.Write("User-Agent: ");
+    var userAgent = SettingsInput.CleanUserAgent(Console.ReadLine());
+    return userAgent is null ? null : config with { UserAgent = userAgent };
 }
 
 static void SafeClear()

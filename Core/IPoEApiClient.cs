@@ -20,6 +20,10 @@ public interface IPoEApiClient : IDisposable
         string searchId,
         CancellationToken cancellationToken = default);
 
+    /// <summary>
+    /// Trade site URL for a search ID. Search IDs are the encoded query (<see cref="TradeSearchId"/>),
+    /// so this works for a server-returned ID and for one built locally without a search request.
+    /// </summary>
     string GetSearchUrl(string searchId);
 
     Task<bool> DownloadStatsFileAsync(

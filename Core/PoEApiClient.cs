@@ -7,38 +7,39 @@ using ItemPrices.Items;
 
 namespace ItemPrices.Core;
 
+/// <summary>What <see cref="PoEApiClient.CheckLoginAsync"/> found.</summary>
+public enum LoginState
+{
+    LoggedIn,
+    /// <summary>The site answered but treats the cookies as anonymous: POESESSID expired or logged out.</summary>
+    Anonymous,
+    /// <summary>No answer to judge by (Cloudflare block, network error, ...).</summary>
+    Unknown
+}
+
 public sealed class PoEApiClient : IPoEApiClient
 {
     private readonly HttpClient _client;
     private readonly RateLimiter _rateLimiter;
-    private readonly PoEApiConfig _config;
+    private PoEApiConfig _config;
+    private readonly bool _tunneled;
     public GameVersion CurrentVersion { get; private set; } = GameVersion.Poe1;
 
-    public PoEApiClient(PoEApiConfig config)
+    /// <param name="proxy">The WireGuard tunnel's SOCKS5 proxy, or null to connect directly.</param>
+    public PoEApiClient(PoEApiConfig config, IWebProxy? proxy = null)
     {
         _config = config;
         _rateLimiter = new RateLimiter();
+        _tunneled = proxy is not null;
 
         var handler = new SocketsHttpHandler
         {
+            // With a proxy, ConnectCallback only connects to it (loopback); the target's DNS resolves
+            // at the far end of the tunnel.
+            Proxy = proxy,
+            UseProxy = true,
             AutomaticDecompression = System.Net.DecompressionMethods.All,
-            ConnectCallback = async (context, cancellationToken) =>
-            {
-                var entry = await Dns.GetHostEntryAsync(context.DnsEndPoint.Host, AddressFamily.InterNetwork, cancellationToken);
-                var socket = new Socket(AddressFamily.InterNetwork, SocketType.Stream, ProtocolType.Tcp);
-                socket.NoDelay = true;
-
-                try
-                {
-                    await socket.ConnectAsync(entry.AddressList, context.DnsEndPoint.Port, cancellationToken);
-                    return new NetworkStream(socket, ownsSocket: true);
-                }
-                catch
-                {
-                    socket.Dispose();
-                    throw;
-                }
-            }
+            ConnectCallback = Ipv4Connect.CallbackAsync
         };
 
         _client = new HttpClient(handler)
@@ -57,8 +58,106 @@ public sealed class PoEApiClient : IPoEApiClient
         _client.DefaultRequestHeaders.Add("Sec-GPC", "1");
         _client.DefaultRequestHeaders.Add("X-Requested-With", "XMLHttpRequest");
 
-        _client.DefaultRequestHeaders.Add("Cookie", $"POESESSID={config.SessionId}; cf_clearance={config.CfClearance}");
-        _client.DefaultRequestHeaders.Add("User-Agent", config.UserAgent);
+        SetIdentityHeaders(config);
+    }
+
+    /// <summary>
+    /// Switch to new settings from the settings menu (league, cookies, user agent) without a restart.
+    /// Call it between requests only: HttpClient's default headers must not change while one is in flight.
+    /// </summary>
+    public void ApplyConfig(PoEApiConfig config)
+    {
+        _config = config;
+        SetIdentityHeaders(config);
+    }
+
+    private void SetIdentityHeaders(PoEApiConfig config)
+    {
+        var headers = _client.DefaultRequestHeaders;
+        headers.Remove("Cookie");
+        headers.Remove("User-Agent");
+        // Without validation: a pasted value .NET's header parser dislikes must not crash the app.
+        // The server decides whether it's valid.
+        headers.TryAddWithoutValidation("Cookie", $"POESESSID={config.SessionId}; cf_clearance={config.CfClearance}");
+        headers.TryAddWithoutValidation("User-Agent", config.UserAgent);
+    }
+
+    /// <summary>
+    /// Whether the trade site sees the configured cookies as a logged-in account. It costs one search
+    /// request: a minimal search in Standard (permanent, so this works between leagues). The server
+    /// applies Account rate-limit rules only to logged-in requests; anonymous ones get Ip rules only.
+    /// Verified 2026-11-11: a logged-in search returns "Account,Ip". The session is per site account,
+    /// so this answers for PoE2 too.
+    /// </summary>
+    public async Task<(LoginState State, string Detail)> CheckLoginAsync(CancellationToken cancellationToken = default)
+    {
+        const string query = """{"query":{"status":{"option":"any"},"stats":[{"type":"and","filters":[]}]},"sort":{"price":"asc"}}""";
+
+        try
+        {
+            await _rateLimiter.WaitForSlotAsync("search", cancellationToken).ConfigureAwait(false);
+            using var request = new HttpRequestMessage(HttpMethod.Post, "api/trade/search/Standard")
+            {
+                Content = new StringContent(query, Encoding.UTF8, "application/json")
+            };
+            request.Headers.Add("Origin", "https://www.pathofexile.com");
+            request.Headers.Add("Referer", "https://www.pathofexile.com/trade/search/Standard");
+
+            using var response = await _client.SendAsync(request, cancellationToken).ConfigureAwait(false);
+            _rateLimiter.UpdateFromHeaders(response.Headers);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                var why = response.StatusCode == HttpStatusCode.Forbidden
+                    ? "blocked by Cloudflare: cf_clearance and User-Agent must come from the same browser"
+                    : $"HTTP {(int)response.StatusCode} {response.ReasonPhrase}";
+                return (LoginState.Unknown, why);
+            }
+
+            var rules = response.Headers.TryGetValues("X-Rate-Limit-Rules", out var values) ? string.Join(",", values) : "";
+            return rules.Contains("Account", StringComparison.OrdinalIgnoreCase)
+                ? (LoginState.LoggedIn, rules)
+                : (LoginState.Anonymous, rules.Length > 0 ? rules : "no rate-limit rules");
+        }
+        catch (HttpRequestException ex)
+        {
+            return (LoginState.Unknown, ex.Message);
+        }
+    }
+
+    /// <summary>
+    /// Active leagues for a game, as the trade site lists them, in the site's order (temporary leagues
+    /// first). PoE1 is limited to the PC realm. Null if the request failed (the error is printed).
+    /// </summary>
+    public async Task<List<string>?> GetLeaguesAsync(GameVersion version, CancellationToken cancellationToken = default)
+    {
+        var (path, realm) = version == GameVersion.Poe2
+            ? ("api/trade2/data/leagues", "poe2")
+            : ("api/trade/data/leagues", "pc");
+
+        try
+        {
+            await _rateLimiter.WaitForSlotAsync(null, cancellationToken).ConfigureAwait(false);
+            using var response = await _client.GetAsync(path, cancellationToken).ConfigureAwait(false);
+            _rateLimiter.UpdateFromHeaders(response.Headers);
+            if (!response.IsSuccessStatusCode)
+            {
+                await HandleApiErrorAsync(response, "League list", cancellationToken).ConfigureAwait(false);
+                return null;
+            }
+
+            var body = await response.Content.ReadFromJsonAsync<LeaguesResponse>(cancellationToken).ConfigureAwait(false);
+            return body?.Result?
+                .Where(l => l.Realm == realm && !string.IsNullOrWhiteSpace(l.Id))
+                .Select(l => l.Id!)
+                .Distinct()
+                .ToList();
+        }
+        catch (Exception ex) when ((ex is HttpRequestException or TaskCanceledException or JsonException) && !cancellationToken.IsCancellationRequested)
+        {
+            Console.WriteLine($"[ERROR] League list failed: {ex.Message}");
+            return null;
+        }
     }
 
     /// <summary>
@@ -87,15 +186,32 @@ public sealed class PoEApiClient : IPoEApiClient
     };
 
     /// <summary>
+    /// League for the current game version. PoE1 and PoE2 leagues run concurrently under
+    /// different names, so the config carries one per game.
+    /// </summary>
+    private string League => _config.LeagueFor(CurrentVersion);
+
+    /// <summary>
+    /// League name as a URL path segment. PoE2 league names contain spaces ("Runes of Aldur"),
+    /// which must be percent-encoded in request paths, in the Referer, and in the trade URLs we
+    /// print for the user (a raw space breaks the link at the first word).
+    /// </summary>
+    private string EscapedLeague => Uri.EscapeDataString(League);
+
+    /// <summary>
     /// Get the league path segment based on the current game version.
     /// PoE2 uses "poe2/{League}" in the API path.
     /// </summary>
     private string LeaguePath => CurrentVersion switch
     {
-        GameVersion.Poe1 => _config.League,
-        GameVersion.Poe2 => $"poe2/{_config.League}",
-        _ => _config.League
+        GameVersion.Poe2 => $"poe2/{EscapedLeague}",
+        _ => EscapedLeague
     };
+
+    /// <summary>
+    /// Realm marker the official PoE2 trade site appends to fetch requests (PoE1 sends none on PC).
+    /// </summary>
+    private string RealmQuery => CurrentVersion == GameVersion.Poe2 ? "&realm=poe2" : string.Empty;
 
     public async Task<(string? SearchId, List<string> ItemIds)> SearchAsync(
         string queryJson,
@@ -110,7 +226,7 @@ public sealed class PoEApiClient : IPoEApiClient
 
         // POST specific headers from browser
         request.Headers.Add("Origin", "https://www.pathofexile.com");
-        request.Headers.Add("Referer", $"https://www.pathofexile.com/{TradeUrl}/{_config.League}");
+        request.Headers.Add("Referer", $"https://www.pathofexile.com/{TradeUrl}/{EscapedLeague}");
         request.Headers.Add("Priority", "u=0");
         request.Headers.Add("TE", "trailers");
 
@@ -140,10 +256,10 @@ public sealed class PoEApiClient : IPoEApiClient
         await _rateLimiter.WaitForSlotAsync("fetch", cancellationToken).ConfigureAwait(false);
 
         var ids = string.Join(",", idList);
-        var request = new HttpRequestMessage(HttpMethod.Get, $"{ApiPath}/fetch/{ids}?query={searchId}");
+        var request = new HttpRequestMessage(HttpMethod.Get, $"{ApiPath}/fetch/{ids}?query={searchId}{RealmQuery}");
 
         // GET specific headers from browser
-        request.Headers.Add("Referer", $"https://www.pathofexile.com/{TradeUrl}/{_config.League}/{searchId}");
+        request.Headers.Add("Referer", $"https://www.pathofexile.com/{TradeUrl}/{EscapedLeague}/{searchId}");
 
         var response = await _client.SendAsync(request, cancellationToken).ConfigureAwait(false);
         _rateLimiter.UpdateFromHeaders(response.Headers);
@@ -178,12 +294,13 @@ public sealed class PoEApiClient : IPoEApiClient
     private static readonly JsonSerializerOptions FetchJsonOptions = new(JsonSerializerDefaults.Web);
 
     /// <summary>
-    /// Build the public trade search URL for a given search ID.
+    /// Build the public trade search URL for a given search ID: either the <c>id</c> a search
+    /// returned, or one encoded locally with <see cref="TradeSearchId"/> (they're the same thing).
     /// </summary>
     public string GetSearchUrl(string searchId) =>
-        $"https://www.pathofexile.com/{TradeUrl}/{_config.League}/{searchId}";
+        $"https://www.pathofexile.com/{TradeUrl}/{EscapedLeague}/{searchId}";
 
-    private static async Task HandleApiErrorAsync(HttpResponseMessage response, string actionName, CancellationToken cancellationToken)
+    private async Task HandleApiErrorAsync(HttpResponseMessage response, string actionName, CancellationToken cancellationToken)
     {
         var error = await response.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
         Console.WriteLine($"[ERROR] {actionName} failed: {response.StatusCode} - {error}");
@@ -193,17 +310,35 @@ public sealed class PoEApiClient : IPoEApiClient
             case HttpStatusCode.Unauthorized:
                 Console.WriteLine("\n[TROUBLESHOOTING] HTTP 401 (Unauthorized) detected.");
                 Console.WriteLine("Your 'POESESSID' cookie is invalid or expired. To fix this:");
-                Console.WriteLine("  1. Log into your account on the official pathofexile.com website in a browser.");
+                Console.WriteLine("  1. Log into the account this tool uses on pathofexile.com in a browser.");
                 Console.WriteLine("  2. Open Developer Tools (F12) -> Application/Storage tab -> Cookies.");
                 Console.WriteLine("  3. Find the cookie named 'POESESSID' and copy its Value.");
-                Console.WriteLine("  4. Paste this value into the 'sessionId' field in 'appsettings.json'.\n");
+                Console.WriteLine("  4. Main menu 5 (Settings) -> 3, and paste it. Settings checks the login right away.\n");
                 break;
             case HttpStatusCode.Forbidden:
                 Console.WriteLine("\n[TROUBLESHOOTING] HTTP 403 (Forbidden) detected.");
                 Console.WriteLine("The request was blocked by Cloudflare. To fix this:");
                 Console.WriteLine("  1. Ensure that the 'userAgent' string in 'appsettings.json' matches your browser's exact User-Agent header.");
                 Console.WriteLine("  2. Verify that your 'cf_clearance' cookie is copied accurately and has not expired.");
-                Console.WriteLine("  3. If issues persist, refresh your browser tab on the official Path of Exile Trade site to renew the clearance cookie.\n");
+                Console.WriteLine("  3. If issues persist, refresh your browser tab on the official Path of Exile Trade site to renew the clearance cookie.");
+                if (_tunneled)
+                {
+                    Console.WriteLine("  4. The WireGuard tunnel is on. Cloudflare usually ties cf_clearance to the IP that earned it, so take");
+                    Console.WriteLine("     it from a browser that exits through the same VPN server (the exit IP is shown at the main menu).");
+                }
+                Console.WriteLine();
+                break;
+            case HttpStatusCode.BadRequest when error.Contains("Logging in will increase this limit", StringComparison.OrdinalIgnoreCase):
+                // Only anonymous requests get this message: the session cookie isn't recognized. Lowering
+                // maxFiltersPerSearch would hide the real problem (150 is right when logged in).
+                Console.WriteLine("\n[TROUBLESHOOTING] The trade site treated this request as NOT logged in, and anonymous");
+                Console.WriteLine("searches get a lower filter limit. The POESESSID in appsettings.json has expired or been logged out.");
+                Console.WriteLine("Fix: log into the account this tool uses, then main menu 5 (Settings) -> 3 and paste its");
+                Console.WriteLine("POESESSID. Settings checks the login right away. Don't lower 'maxFiltersPerSearch'.\n");
+                break;
+            case HttpStatusCode.BadRequest when error.Contains("Invalid query", StringComparison.OrdinalIgnoreCase):
+                Console.WriteLine($"\n[TROUBLESHOOTING] 'Invalid query' on every search usually means the league '{League}' has ended.");
+                Console.WriteLine("Pick a current one in main menu 5 (Settings).\n");
                 break;
             case HttpStatusCode.BadRequest:
                 Console.WriteLine("\n[TROUBLESHOOTING] HTTP 400 (Bad Request) detected.");

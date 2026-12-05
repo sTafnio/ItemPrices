@@ -1,4 +1,6 @@
 using System.Collections.Concurrent;
+using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using ItemPrices.Core;
 using ItemPrices.Items;
@@ -65,7 +67,12 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
 
         return priced
             .Where(p => p.Price >= threshold)
-            .Select(p => new SearchFilter(p.Candidate.Filter.StatId, p.Candidate.Filter.OptionId, p.Candidate.DisplayName))
+            .Select(p => new SearchFilter(
+                p.Candidate.Filter.StatId,
+                p.Candidate.Filter.OptionId,
+                p.Candidate.DisplayName,
+                p.Candidate.Filter.Min,
+                p.Candidate.Filter.Max))
             .ToList();
     }
 
@@ -159,36 +166,157 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
     }
 
     /// <summary>
-    /// Create combined search(es) from filters and return search URLs.
+    /// Build the combined trade search URL(s) for a filter set, one per chunk of at most
+    /// <paramref name="maxFiltersPerSearch"/> filters. Built locally: a trade search ID is the
+    /// encoded query itself (<see cref="TradeSearchId"/>), so no search request (and no rate-limit
+    /// budget) is spent. The site runs the search when the URL is opened.
     /// </summary>
-    public async Task<List<string>> CreateCombinedSearchesAsync(
+    public List<string> BuildCombinedSearchUrls(
         IReadOnlyList<SearchFilter> filters,
         ItemConstraints? constraints = null,
-        int? maxFiltersPerSearch = null,
-        CancellationToken cancellationToken = default)
+        int? maxFiltersPerSearch = null)
     {
-        var urls = new List<string>();
         var chunkSize = maxFiltersPerSearch ?? _maxFilters;
 
-        foreach (var chunk in filters.Chunk(chunkSize))
+        return filters.Chunk(chunkSize)
+            .Select(chunk => BuildQuery(
+                constraints ?? ItemConstraints.None,
+                chunk.Select(f => new StatFilter(f.StatId, f.OptionId, f.Min, f.Max))))
+            .Select(query => api.GetSearchUrl(TradeSearchId.FromRequestJson(query)))
+            .ToList();
+    }
+
+    // --- Combination price check -------------------------------------------
+
+    /// <summary>Listings read per combination: one fetch request's worth.</summary>
+    private const int CombinationListingsToRead = 10;
+
+    /// <summary>
+    /// Price every combination of <see cref="ItemSearchConfig.ModsPerItem"/> of the config's patterns
+    /// (Split Personality: 2 of 9 mods, 36 combinations). Each combination is one "and" search, so the
+    /// site returns only listings that carry all of its mods, plus one fetch of the 10 cheapest. Results
+    /// are yielded as they come in, so a cancelled run keeps what it priced. A run stops after
+    /// <see cref="MaxConsecutiveFetchFailures"/> failed combinations in a row, since a dead league or an
+    /// expired session fails every search alike.
+    /// </summary>
+    public async IAsyncEnumerable<CombinationPrice> PriceCombinationsAsync(
+        ItemSearchConfig config,
+        CurrencyRates rates,
+        [EnumeratorCancellation] CancellationToken cancellationToken = default)
+    {
+        var skipped = config.Patterns.Length - CombinationPatterns(config).Count;
+        if (skipped > 0)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            var statFilters = chunk.Select(f =>
-                f.OptionId.HasValue
-                    ? StatFilter.WithOption(f.StatId, f.OptionId.Value)
-                    : StatFilter.Simple(f.StatId));
-
-            var query = BuildQuery(constraints ?? ItemConstraints.None, statFilters);
-            var (searchId, _) = await api.SearchAsync(query, cancellationToken).ConfigureAwait(false);
-
-            if (searchId is not null)
-            {
-                urls.Add(api.GetSearchUrl(searchId));
-            }
+            Console.WriteLine($"  [WARNING] {skipped} pattern(s) of {config.Name} have no statId and were left out of the combinations.");
         }
 
-        return urls;
+        var consecutiveFailures = 0;
+        foreach (var combination in Combinations(CombinationPatterns(config), config.ModsPerItem ?? 1))
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            var price = await PriceCombinationAsync(config.Constraints, combination, rates, cancellationToken)
+                .ConfigureAwait(false);
+            yield return price;
+
+            consecutiveFailures = price.Failed ? consecutiveFailures + 1 : 0;
+            if (consecutiveFailures >= MaxConsecutiveFetchFailures)
+            {
+                Console.WriteLine($"\n  [ABORT] {MaxConsecutiveFetchFailures} combinations in a row failed; stopping.");
+                yield break;
+            }
+        }
     }
+
+    /// <summary>How many searches <see cref="PriceCombinationsAsync"/> runs for a config.</summary>
+    public static long CombinationCount(ItemSearchConfig config) =>
+        Binomial(CombinationPatterns(config).Count, config.ModsPerItem ?? 1);
+
+    /// <summary>The patterns that take part in combinations: those with a stat ID to search by.</summary>
+    private static List<StatPattern> CombinationPatterns(ItemSearchConfig config) =>
+        config.Patterns.Where(p => !string.IsNullOrWhiteSpace(p.StatId)).ToList();
+
+    private async Task<CombinationPrice> PriceCombinationAsync(
+        ItemConstraints constraints,
+        IReadOnlyList<StatPattern> combination,
+        CurrencyRates rates,
+        CancellationToken cancellationToken)
+    {
+        var mods = combination.Select(p => p.Text).ToList();
+        var json = BuildCombinationQuery(constraints, combination, api.CurrentVersion);
+
+        var (searchId, itemIds) = await api.SearchAsync(json, cancellationToken).ConfigureAwait(false);
+        // The search ID is the encoded query, so a failed search still gets a working link.
+        var url = api.GetSearchUrl(searchId ?? TradeSearchId.FromRequestJson(json));
+
+        if (searchId is null) return new CombinationPrice(mods, null, null, 0, url, Failed: true);
+        if (itemIds.Count == 0) return new CombinationPrice(mods, null, null, 0, url);
+
+        var fetch = await api.FetchItemsAsync(itemIds.Take(CombinationListingsToRead), searchId, cancellationToken)
+            .ConfigureAwait(false);
+        if (fetch.Status == FetchStatus.Failed)
+        {
+            return new CombinationPrice(mods, null, null, itemIds.Count, url, Failed: true);
+        }
+
+        // Listings arrive cheapest first. Offer-only and unknown-currency listings have no divine price.
+        var prices = fetch.Items
+            .Select(i => i.Listing?.Price is { } p ? rates.ConvertToDivine(p.Amount, p.Currency) : null)
+            .OfType<decimal>()
+            .Order()
+            .ToList();
+
+        return new CombinationPrice(mods, prices.Count > 0 ? prices[0] : null, Median(prices), itemIds.Count, url);
+    }
+
+    /// <summary>
+    /// The search for one combination: the config's constraints (name, base, rarity) and an "and" group
+    /// requiring every mod of it.
+    /// </summary>
+    internal static string BuildCombinationQuery(
+        ItemConstraints constraints,
+        IEnumerable<StatPattern> combination,
+        GameVersion version) =>
+        TradeQuerySerializer.ToJson(TradeQueryBuilder.FromConstraints(constraints)
+            .WithStatFilters(combination.Select(p => new StatFilter(p.StatId!, null, p.Min, p.Max)))
+            .WithStatGroupType("and")
+            .WithVersion(version)
+            .Build());
+
+    /// <summary>Every <paramref name="size"/>-element combination of <paramref name="items"/>, in index order.</summary>
+    internal static IEnumerable<T[]> Combinations<T>(IReadOnlyList<T> items, int size)
+    {
+        if (size <= 0 || size > items.Count) yield break;
+
+        var index = Enumerable.Range(0, size).ToArray();
+        while (true)
+        {
+            yield return index.Select(i => items[i]).ToArray();
+
+            // Advance the rightmost index that still has room, and reset the ones after it.
+            var pos = size - 1;
+            while (pos >= 0 && index[pos] == items.Count - size + pos) pos--;
+            if (pos < 0) yield break;
+
+            index[pos]++;
+            for (var j = pos + 1; j < size; j++) index[j] = index[j - 1] + 1;
+        }
+    }
+
+    internal static long Binomial(int n, int k)
+    {
+        if (k < 0 || k > n) return 0;
+        long result = 1;
+        // Exact at every step: the running product of i consecutive integers is divisible by i!.
+        for (var i = 1; i <= k; i++) result = result * (n - k + i) / i;
+        return result;
+    }
+
+    /// <summary>Median of an ascending list; null when it's empty.</summary>
+    internal static decimal? Median(IReadOnlyList<decimal> sorted) =>
+        sorted.Count == 0 ? null
+        : sorted.Count % 2 == 1 ? sorted[sorted.Count / 2]
+        : (sorted[sorted.Count / 2 - 1] + sorted[sorted.Count / 2]) / 2;
 
     // --- Candidate builders ---------------------------------------------------
 
@@ -232,29 +360,69 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
         var candidates = new List<Candidate>();
         var seenKeys = new HashSet<string>();
         var missingPatterns = new List<string>();
+        var stalePatterns = new List<string>();
+
+        // Only validate baked IDs when a stats file is actually loaded; with no stats data every ID
+        // would look unknown and nothing would be searched.
+        var statsAvailable = await statsService.StatsAvailableAsync().ConfigureAwait(false);
 
         foreach (var pattern in config.Patterns)
         {
-            // Prefer the stable stat ID; fall back to resolving it from text (legacy configs).
-            var id = pattern.StatId ?? await statsService.FindStatIdByTextAsync(pattern.Text).ConfigureAwait(false);
+            var id = pattern.StatId;
+
+            if (id is not null && statsAvailable && !await statsService.HasStatAsync(id).ConfigureAwait(false))
+            {
+                // The baked ID is absent from the current stats file: GGG renumbered or split the stat,
+                // or the stats file is stale. Re-resolve by exact text only, since the partial matcher
+                // could silently bind to an unrelated stat. A dead ID in a query can sink the whole chunk.
+                var reResolved = await statsService.FindStatIdByExactTextAsync(pattern.Text).ConfigureAwait(false);
+                if (reResolved is null)
+                {
+                    stalePatterns.Add($"{pattern.Text}  [{id}]");
+                    continue;
+                }
+
+                Console.WriteLine($"  [INFO] Stat ID {id} is not in the stats file; re-resolved '{pattern.Text}' to {reResolved}.");
+                id = reResolved;
+            }
+
+            // Legacy configs without a baked ID resolve from text.
+            id ??= await statsService.FindStatIdByTextAsync(pattern.Text).ConfigureAwait(false);
             if (id is null)
             {
                 missingPatterns.Add(pattern.Text);
                 continue;
             }
 
-            // Dedup if multiple patterns resolve to the same stat id.
-            if (!seenKeys.Add(id)) continue;
+            var filter = new StatFilter(id, null, pattern.Min, pattern.Max);
+            var key = CandidateKey(filter);
+
+            // Dedup if multiple patterns resolve to the same stat id (and pinned value range).
+            if (!seenKeys.Add(key)) continue;
 
             // Match against the canonical stat text (what the item actually renders), not the
             // possibly-abbreviated config text. Falls back to config text if the stat has none.
             var canonical = await statsService.GetStatTextAsync(id).ConfigureAwait(false);
 
             candidates.Add(new Candidate(
-                Key: id,
+                Key: key,
                 DisplayName: pattern.Text,
-                Filter: StatFilter.Simple(id),
+                Filter: filter,
                 MatchToken: canonical ?? pattern.Text));
+        }
+
+        if (stalePatterns.Count > 0)
+        {
+            Console.WriteLine($"  [WARNING] {stalePatterns.Count}/{config.Patterns.Length} patterns carry stat IDs missing from the current stats file");
+            Console.WriteLine("            (stale stats file, or GGG renumbered/split the stat). They were skipped; re-download stats (menu 4) and re-check:");
+            foreach (var p in stalePatterns.Take(MaxListedProblems))
+            {
+                Console.WriteLine($"    - {p}");
+            }
+            if (stalePatterns.Count > MaxListedProblems)
+            {
+                Console.WriteLine($"    ... and {stalePatterns.Count - MaxListedProblems} more");
+            }
         }
 
         if (missingPatterns.Count > 0)
@@ -267,6 +435,51 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
         }
 
         return (candidates, MatchByStat);
+    }
+
+    /// <summary>Cap on individually listed problem patterns (Megalomaniac-sized configs have hundreds).</summary>
+    private const int MaxListedProblems = 25;
+
+    /// <summary>
+    /// Identity of a candidate: the stat ID, plus the pinned value range when there is one, so
+    /// "+2" and "+3" of the same stat are distinct candidates with distinct prices.
+    /// </summary>
+    private static string CandidateKey(StatFilter f) =>
+        HasRange(f) ? $"{f.StatId}[{Fmt(f.Min)}..{Fmt(f.Max)}]" : f.StatId;
+
+    private static string Fmt(decimal? v) => v?.ToString(CultureInfo.InvariantCulture) ?? string.Empty;
+
+    private static bool HasRange(StatFilter f) => f.Min.HasValue || f.Max.HasValue;
+
+    /// <summary>
+    /// Collapse filters sharing a stat ID (and option) into one whose range is the union of theirs.
+    /// An OR-group only needs one filter per stat, and this keeps "+2" and "+3" candidates of the
+    /// same stat from emitting duplicate IDs in a query.
+    /// </summary>
+    internal static List<StatFilter> MergeFilters(IEnumerable<StatFilter> filters)
+    {
+        var merged = new Dictionary<(string StatId, int? OptionId), StatFilter>();
+        var order = new List<(string StatId, int? OptionId)>();
+
+        foreach (var f in filters)
+        {
+            var key = (f.StatId, f.OptionId);
+            if (!merged.TryGetValue(key, out var existing))
+            {
+                merged[key] = f;
+                order.Add(key);
+                continue;
+            }
+
+            // A side that is unbounded on either filter stays unbounded in the union.
+            merged[key] = existing with
+            {
+                Min = existing.Min is { } a && f.Min is { } b ? Math.Min(a, b) : null,
+                Max = existing.Max is { } c && f.Max is { } d ? Math.Max(c, d) : null
+            };
+        }
+
+        return order.Select(k => merged[k]).ToList();
     }
 
     // --- Core collection driver (shared by both candidate kinds) --------------
@@ -397,29 +610,79 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
     // --- Match strategies -----------------------------------------------------
 
     /// <summary>
-    /// Multi-stat matching: prefer the API's own stat IDs (<c>extended.hashes</c>) — authoritative and
-    /// immune to mod-text wording differences. Falls back to canonical-text matching if a response
-    /// carried no hash data. Returns every candidate the item has.
+    /// Multi-stat matching: prefer the API's own stat IDs (<c>extended.hashes</c>), which are
+    /// authoritative and immune to mod-text wording differences. Falls back to canonical-text
+    /// matching if a response carried no hash data. A candidate with a pinned value range
+    /// additionally needs the rolled number, which only the rendered mod text carries.
+    /// Returns every candidate the item has.
     /// </summary>
     private static IReadOnlyList<Candidate> MatchByStat(ResultItem item, IReadOnlyList<Candidate> available)
     {
+        var matches = new List<Candidate>();
+        List<string>? mods = null;
+
         var statIds = item.Item.StatIds();
         if (statIds.Count > 0)
         {
             var present = statIds as HashSet<string> ?? new HashSet<string>(statIds, StringComparer.Ordinal);
-            return available.Where(c => present.Contains(c.Filter.StatId)).ToList();
+            foreach (var c in available)
+            {
+                if (!present.Contains(c.Filter.StatId)) continue;
+
+                if (!HasRange(c.Filter))
+                {
+                    matches.Add(c);
+                    continue;
+                }
+
+                mods ??= NormalizedModTexts(item);
+                if (mods.Any(m => ValueSatisfies(c, m))) matches.Add(c);
+            }
+            return matches;
         }
 
-        // Fallback: no hash data on this item — match by canonical mod text.
-        var mods = NormalizedModTexts(item);
+        // Fallback: no hash data on this item, so match by canonical mod text (and value range, if any).
+        mods = NormalizedModTexts(item);
         if (mods.Count == 0) return [];
 
-        var matches = new List<Candidate>();
         foreach (var c in available)
         {
-            if (mods.Any(m => MatchMod(c.MatchToken, m))) matches.Add(c);
+            if (mods.Any(m => HasRange(c.Filter) ? ValueSatisfies(c, m) : MatchMod(c.MatchToken, m))) matches.Add(c);
         }
         return matches;
+    }
+
+    /// <summary>
+    /// True if <paramref name="normalizedMod"/> renders the candidate's stat with a value inside the
+    /// candidate's pinned range. A template without a numeric placeholder (literal fallback text)
+    /// already spells out the value, so a plain match counts.
+    /// </summary>
+    private static bool ValueSatisfies(Candidate c, string normalizedMod)
+    {
+        var (matched, value) = MatchModValue(c.MatchToken, normalizedMod);
+        if (!matched) return false;
+        if (value is null) return true;
+        return (c.Filter.Min is null || value >= c.Filter.Min) && (c.Filter.Max is null || value <= c.Filter.Max);
+    }
+
+    /// <summary>
+    /// Matches a PoE stat pattern (with #) against a mod string and extracts its first number,
+    /// e.g. "+# to Level of all Fireball Skills" vs "+3 to Level of all Fireball Skills" gives 3.
+    /// Value is null when the pattern has no numeric placeholder.
+    /// </summary>
+    internal static (bool Matched, decimal? Value) MatchModValue(string pattern, string normalizedMod)
+    {
+        var m = GetOrCreateRegex(pattern).Match(normalizedMod);
+        if (!m.Success) return (false, null);
+
+        for (var g = 1; g < m.Groups.Count; g++)
+        {
+            if (decimal.TryParse(m.Groups[g].Value, NumberStyles.Number, CultureInfo.InvariantCulture, out var v))
+            {
+                return (true, v);
+            }
+        }
+        return (true, null);
     }
 
     /// <summary>
@@ -440,15 +703,11 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
     }
 
     /// <summary>
-    /// Normalized rendered mod texts (<c>description</c>) of an item's explicit mods;
+    /// Normalized rendered mod texts of an item's explicit, implicit and enchant mods;
     /// empty when the response carried none.
     /// </summary>
     private static List<string> NormalizedModTexts(ResultItem item) =>
-        item.Item.ExplicitMods?
-            .Select(m => m.Description)
-            .OfType<string>()
-            .Select(Normalize)
-            .ToList() ?? [];
+        item.Item.AllModTexts().Select(Normalize).ToList();
 
     /// <summary>
     /// Index of the item whose token is the LONGEST whole-token match inside <paramref name="mod"/>,
@@ -542,13 +801,24 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
         return regex.IsMatch(normalizedMod);
     }
 
+    private static readonly Regex MarkupPair = new(@"\[([^\]|]*)\|([^\]]*)\]", RegexOptions.Compiled);
+    private static readonly Regex MarkupSingle = new(@"\[([^\]]*)\]", RegexOptions.Compiled);
+
     /// <summary>
-    /// Normalizes whitespace in a string (replaces newlines, tabs, and multiple spaces with a single space).
+    /// PoE2 mod text carries inline markup around keywords ("[Jewel]", "[ItemRarity|Magic]");
+    /// the stats file text does not. Keep only the display text so patterns and values still match.
+    /// </summary>
+    private static string StripMarkup(string s) =>
+        s.Contains('[') ? MarkupSingle.Replace(MarkupPair.Replace(s, "$2"), "$1") : s;
+
+    /// <summary>
+    /// Normalizes a mod or pattern string: strips PoE2 inline markup and collapses newlines, tabs
+    /// and runs of spaces to single spaces.
     /// </summary>
     private static string Normalize(string input)
     {
         if (string.IsNullOrWhiteSpace(input)) return string.Empty;
-        return string.Join(" ", input.Split([' ', '\r', '\n', '\t'], StringSplitOptions.RemoveEmptyEntries));
+        return string.Join(" ", StripMarkup(input).Split([' ', '\r', '\n', '\t'], StringSplitOptions.RemoveEmptyEntries));
     }
 
     /// <summary>
@@ -557,7 +827,7 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
     private string BuildQuery(ItemConstraints? constraints, IEnumerable<StatFilter> filters)
     {
         var builder = TradeQueryBuilder.FromConstraints(constraints)
-            .WithStatFilters(filters)
+            .WithStatFilters(MergeFilters(filters))
             .WithVersion(api.CurrentVersion);
 
         return TradeQuerySerializer.ToJson(builder.Build());
@@ -569,3 +839,18 @@ public sealed class SearchService(IPoEApiClient api, TradeStatsService statsServ
 /// <param name="ListingCount">Number of matching listings the search returned (approximate; API-capped).</param>
 /// <param name="SearchUrl">Clickable pathofexile.com trade URL for the search.</param>
 public sealed record VerifiedListing(decimal DivinePrice, int ListingCount, string SearchUrl);
+
+/// <summary>Live trade prices of one mod combination, from <see cref="SearchService.PriceCombinationsAsync"/>.</summary>
+/// <param name="Mods">The combination's mod labels, in config order.</param>
+/// <param name="Cheapest">Cheapest priced listing, in divine; null when nothing priced is listed.</param>
+/// <param name="Median">Median of the priced listings among the 10 cheapest, in divine. One bait listing doesn't move it.</param>
+/// <param name="Listings">Matching listings. The trade API returns at most 100 IDs, so 100 means "100 or more".</param>
+/// <param name="SearchUrl">Trade URL for this combination's search.</param>
+/// <param name="Failed">The search or fetch failed, so the price is unknown (as opposed to nothing listed).</param>
+public sealed record CombinationPrice(
+    IReadOnlyList<string> Mods,
+    decimal? Cheapest,
+    decimal? Median,
+    int Listings,
+    string SearchUrl,
+    bool Failed = false);

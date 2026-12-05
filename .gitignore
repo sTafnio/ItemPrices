@@ -372,3 +372,6 @@ appsettings.*.local.json
 # Trade stat templates downloaded at runtime (menu option 4); large + regenerable.
 stats-poe1.json
 stats-poe2.json
+# WireGuard configs hold a private key. wireproxy.exe is downloaded by the user (not vendored).
+*.conf
+wireproxy.exe

@@ -1,0 +1,91 @@
+{
+  "name": "The Adorned",
+  "version": "Poe2",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_461663422",
+      "text": "100-109% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+      "enumerateOptions": false,
+      "min": 100,
+      "max": 109
+    },
+    {
+      "statId": "explicit.stat_461663422",
+      "text": "110-119% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+      "enumerateOptions": false,
+      "min": 110,
+      "max": 119
+    },
+    {
+      "statId": "explicit.stat_461663422",
+      "text": "120-129% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+      "enumerateOptions": false,
+      "min": 120,
+      "max": 129
+    },
+    {
+      "statId": "explicit.stat_461663422",
+      "text": "130-139% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+      "enumerateOptions": false,
+      "min": 130,
+      "max": 139
+    },
+    {
+      "statId": "explicit.stat_461663422",
+      "text": "140-149% increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+      "enumerateOptions": false,
+      "min": 140,
+      "max": 149
+    },
+    {
+      "statId": "explicit.stat_461663422",
+      "text": "150%+ increased Effect of Jewel Socket Passive Skills containing Corrupted Magic Jewels",
+      "enumerateOptions": false,
+      "min": 150
+    },
+    {
+      "statId": "explicit.stat_3128077011",
+      "text": "50-54% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+      "enumerateOptions": false,
+      "min": 50,
+      "max": 54
+    },
+    {
+      "statId": "explicit.stat_3128077011",
+      "text": "55-59% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+      "enumerateOptions": false,
+      "min": 55,
+      "max": 59
+    },
+    {
+      "statId": "explicit.stat_3128077011",
+      "text": "60-64% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+      "enumerateOptions": false,
+      "min": 60,
+      "max": 64
+    },
+    {
+      "statId": "explicit.stat_3128077011",
+      "text": "65-69% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+      "enumerateOptions": false,
+      "min": 65,
+      "max": 69
+    },
+    {
+      "statId": "explicit.stat_3128077011",
+      "text": "70-74% increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+      "enumerateOptions": false,
+      "min": 70,
+      "max": 74
+    },
+    {
+      "statId": "explicit.stat_3128077011",
+      "text": "75%+ increased Effect of Jewel Socket Passive Skills containing Corrupted Rare Jewels",
+      "enumerateOptions": false,
+      "min": 75
+    }
+  ]
+}

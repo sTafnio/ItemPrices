@@ -6,6 +6,13 @@ namespace ItemPrices.Core;
 /// <summary>
 /// API response models for the PoE Trade API.
 /// </summary>
+/// <summary><c>GET api/trade[2]/data/leagues</c>: every active league, across realms.</summary>
+public sealed record LeaguesResponse(List<LeagueEntry>? Result);
+
+/// <param name="Id">The exact (case-sensitive) name the API and config use.</param>
+/// <param name="Realm">"pc", "xbox", "sony" for PoE1; "poe2" for PoE2.</param>
+public sealed record LeagueEntry(string? Id, string? Realm, string? Text);
+
 public sealed record SearchResponse(
     string? Id,
     List<string>? Result,
@@ -52,9 +59,28 @@ public sealed record ItemData(
     string? TypeLine,
     ItemMod[]? ExplicitMods,
     bool Verified,
-    ItemExtended? Extended = null
+    ItemExtended? Extended = null,
+    ItemMod[]? ImplicitMods = null,
+    ItemMod[]? EnchantMods = null
 )
 {
+    /// <summary>
+    /// Rendered text of every explicit, implicit and enchant mod line. Some uniques carry their
+    /// variation outside <c>explicitMods</c> (PoE2 Megalomaniac's notables arrive as enchants),
+    /// so text-based matching must look at all of them.
+    /// </summary>
+    public IEnumerable<string> AllModTexts()
+    {
+        foreach (var group in new[] { ExplicitMods, ImplicitMods, EnchantMods })
+        {
+            if (group is null) continue;
+            foreach (var mod in group)
+            {
+                if (mod.Description is { Length: > 0 } text) yield return text;
+            }
+        }
+    }
+
     /// <summary>
     /// The exact set of trade stat IDs present on this item, taken from the API's own
     /// <c>extended.hashes</c> data (e.g. "explicit.stat_40907696"). This is authoritative —

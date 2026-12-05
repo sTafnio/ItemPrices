@@ -64,12 +64,14 @@ public sealed class ItemConfigDto
     public string Name { get; set; } = string.Empty;
     public GameVersion Version { get; set; } = GameVersion.Poe1;
     public ConstraintsDto? Constraints { get; set; }
+    public int? ModsPerItem { get; set; }
     public PatternDto[] Patterns { get; set; } = [];
 
     public ItemSearchConfig ToConfig() => new()
     {
         Name = Name,
         Version = Version,
+        ModsPerItem = ModsPerItem,
         Constraints = Constraints?.ToConstraints() ?? ItemConstraints.None,
         Patterns = Patterns.Select(p => new StatPattern
         {
@@ -87,7 +89,12 @@ public sealed class ConstraintsDto
     public Rarity Rarity { get; set; } = Rarity.Any;
     public bool? Corrupted { get; set; }
 
-    public ItemConstraints ToConstraints() => new() { Rarity = Rarity, Corrupted = Corrupted };
+    /// <summary>Exact unique name, for items whose mods are generic stats (see <see cref="ItemConstraints.Name"/>).</summary>
+    public string? Name { get; set; }
+
+    public string? Type { get; set; }
+
+    public ItemConstraints ToConstraints() => new() { Rarity = Rarity, Corrupted = Corrupted, Name = Name, Type = Type };
 }
 
 public sealed class PatternDto

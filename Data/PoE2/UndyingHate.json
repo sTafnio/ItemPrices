@@ -1,0 +1,34 @@
+{
+  "name": "Undying Hate",
+  "version": "Poe2",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_3418580811|24",
+      "text": "Glorifying the defilement of # souls in tribute to Amanamu Passives in radius are Conquered by the Abyssals Desecration makes this item unstable",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3418580811|25",
+      "text": "Glorifying the defilement of # souls in tribute to Kulemak Passives in radius are Conquered by the Abyssals Desecration makes this item unstable",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3418580811|26",
+      "text": "Glorifying the defilement of # souls in tribute to Kurgal Passives in radius are Conquered by the Abyssals Desecration makes this item unstable",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3418580811|27",
+      "text": "Glorifying the defilement of # souls in tribute to Tecrod Passives in radius are Conquered by the Abyssals Desecration makes this item unstable",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3418580811|28",
+      "text": "Glorifying the defilement of # souls in tribute to Ulaman Passives in radius are Conquered by the Abyssals Desecration makes this item unstable",
+      "enumerateOptions": false
+    }
+  ]
+}

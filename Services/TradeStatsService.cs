@@ -55,6 +55,17 @@ public sealed class TradeStatsService : IDisposable
     }
 
     /// <summary>
+    /// Find a stat ID by exact (whitespace-normalized, case-insensitive) text only, with no partial
+    /// fallback. Used to re-resolve a baked stat ID that vanished from the stats file, where a
+    /// partial match could silently bind to an unrelated stat.
+    /// </summary>
+    public async Task<string?> FindStatIdByExactTextAsync(string text)
+    {
+        var cache = await GetCacheAsync(_currentVersion);
+        return cache.PatternToId.TryGetValue(Normalize(text), out var id) ? id : null;
+    }
+
+    /// <summary>
     /// Find multiple stat IDs by matching text patterns.
     /// </summary>
     public async Task<List<string>> FindStatIdsByTextAsync(string[] textPatterns)
@@ -75,13 +86,37 @@ public sealed class TradeStatsService : IDisposable
 
     /// <summary>
     /// Get the canonical (normalized) mod text for a stat ID, e.g. "You are Unaffected by Ignite ...".
-    /// This is what items actually render, so it's the reliable thing to match against — config
+    /// This is what items actually render, so it's the reliable thing to match against; config
     /// pattern text may be abbreviated and only good enough to resolve the ID.
     /// </summary>
     public async Task<string?> GetStatTextAsync(string statId)
     {
         var cache = await GetCacheAsync(_currentVersion);
         return cache.IdToText.TryGetValue(statId, out var text) ? text : null;
+    }
+
+    /// <summary>True if the current version's stats file contains this stat ID.</summary>
+    public async Task<bool> HasStatAsync(string statId)
+    {
+        var cache = await GetCacheAsync(_currentVersion);
+        return cache.Contains(statId);
+    }
+
+    /// <summary>True if a stats file for the current version was loaded with at least one entry.</summary>
+    public async Task<bool> StatsAvailableAsync()
+    {
+        var cache = await GetCacheAsync(_currentVersion);
+        return cache.IdToText.Count > 0 || cache.IdToOptions.Count > 0;
+    }
+
+    /// <summary>
+    /// The subset of <paramref name="statIds"/> that the given version's stats file does not contain.
+    /// Everything is "unknown" when that stats file is missing, so callers should check it exists first.
+    /// </summary>
+    public async Task<List<string>> UnknownStatIdsAsync(GameVersion version, IEnumerable<string> statIds)
+    {
+        var cache = await GetCacheAsync(version);
+        return statIds.Where(id => !cache.Contains(id)).ToList();
     }
 
     /// <summary>
@@ -122,6 +157,20 @@ public sealed class TradeStatsService : IDisposable
     {
         await GetCacheAsync(GameVersion.Poe1);
         await GetCacheAsync(GameVersion.Poe2);
+    }
+
+    /// <summary>Test seam: seed a version's cache from raw stats JSON instead of a file on disk.</summary>
+    internal void LoadFromJson(GameVersion version, string json)
+    {
+        _initLock.Wait();
+        try
+        {
+            _caches[version] = ParseStats(json, $"inline {version} stats");
+        }
+        finally
+        {
+            _initLock.Release();
+        }
     }
 
     private async Task<StatsCache> GetCacheAsync(GameVersion version)
@@ -168,46 +217,51 @@ public sealed class TradeStatsService : IDisposable
 
         try
         {
-            await using var stream = File.OpenRead(path);
-            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
-            var data = await JsonSerializer.DeserializeAsync<TradeStatsResponse>(stream, options);
-
-            if (data?.Result is null)
-            {
-                return EmptyCache();
-            }
-
-            var patternMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            var optionMap = new Dictionary<string, IReadOnlyDictionary<int, string>>();
-            var idToText = new Dictionary<string, string>(StringComparer.Ordinal);
-
-            foreach (var group in data.Result)
-            {
-                foreach (var entry in group.Entries)
-                {
-                    if (!string.IsNullOrEmpty(entry.Text))
-                    {
-                        var normalized = Normalize(entry.Text);
-                        patternMap.TryAdd(normalized, entry.Id);
-                        idToText.TryAdd(entry.Id, normalized);
-                    }
-
-                    if (entry.Option?.Options?.Count > 0)
-                    {
-                        optionMap[entry.Id] = entry.Option.Options
-                            .ToDictionary(o => o.Id, o => Normalize(o.Text));
-                    }
-                }
-            }
-
-            Console.WriteLine($"[INFO] Loaded {patternMap.Count} stats from {fileName}");
-            return new StatsCache(patternMap, optionMap, idToText);
+            var json = await File.ReadAllTextAsync(path);
+            return ParseStats(json, fileName);
         }
         catch (Exception ex)
         {
             Console.WriteLine($"[ERROR] Failed to load {fileName}: {ex.Message}");
             return EmptyCache();
         }
+    }
+
+    private static StatsCache ParseStats(string json, string sourceName)
+    {
+        var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+        var data = JsonSerializer.Deserialize<TradeStatsResponse>(json, options);
+
+        if (data?.Result is null)
+        {
+            return EmptyCache();
+        }
+
+        var patternMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var optionMap = new Dictionary<string, IReadOnlyDictionary<int, string>>();
+        var idToText = new Dictionary<string, string>(StringComparer.Ordinal);
+
+        foreach (var group in data.Result)
+        {
+            foreach (var entry in group.Entries)
+            {
+                if (!string.IsNullOrEmpty(entry.Text))
+                {
+                    var normalized = Normalize(entry.Text);
+                    patternMap.TryAdd(normalized, entry.Id);
+                    idToText.TryAdd(entry.Id, normalized);
+                }
+
+                if (entry.Option?.Options?.Count > 0)
+                {
+                    optionMap[entry.Id] = entry.Option.Options
+                        .ToDictionary(o => o.Id, o => Normalize(o.Text));
+                }
+            }
+        }
+
+        Console.WriteLine($"[INFO] Loaded {patternMap.Count} stats from {sourceName}");
+        return new StatsCache(patternMap, optionMap, idToText);
     }
 
     private static string Normalize(string input)
@@ -223,7 +277,10 @@ public sealed class TradeStatsService : IDisposable
         IReadOnlyDictionary<string, string> PatternToId,
         IReadOnlyDictionary<string, IReadOnlyDictionary<int, string>> IdToOptions,
         IReadOnlyDictionary<string, string> IdToText
-    );
+    )
+    {
+        public bool Contains(string statId) => IdToText.ContainsKey(statId) || IdToOptions.ContainsKey(statId);
+    }
 
     private static StatsCache EmptyCache() => new(
         new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase),

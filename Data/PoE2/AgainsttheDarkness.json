@@ -1,0 +1,124 @@
+{
+  "name": "Against the Darkness",
+  "version": "Poe2",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_2603051299",
+      "text": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Chaos Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_833138896",
+      "text": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Cold Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_338620903",
+      "text": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Fire Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_852470634",
+      "text": "Notable Passive Skills in Radius also grant Gain #% of Damage as Extra Lightning Damage",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1731760476",
+      "text": "Notable Passive Skills in Radius also grant #% to Maximum Chaos Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1862508014",
+      "text": "Notable Passive Skills in Radius also grant #% to Maximum Cold Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_4151994709",
+      "text": "Notable Passive Skills in Radius also grant #% to Maximum Fire Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2217513089",
+      "text": "Notable Passive Skills in Radius also grant #% to Maximum Lightning Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1842384813",
+      "text": "Notable Passive Skills in Radius also grant #% increased Strength",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2717786748",
+      "text": "Notable Passive Skills in Radius also grant #% increased Dexterity",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_40618390",
+      "text": "Notable Passive Skills in Radius also grant #% increased Intelligence",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3991877392",
+      "text": "Notable Passive Skills in Radius also grant # to Spirit",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2264240911",
+      "text": "Small Passive Skills in Radius also grant #% to Chaos Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2884937919",
+      "text": "Small Passive Skills in Radius also grant #% to Cold Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_2948688907",
+      "text": "Small Passive Skills in Radius also grant #% to Fire Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3994876825",
+      "text": "Small Passive Skills in Radius also grant #% to Lightning Resistance",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_860443350",
+      "text": "Small Passive Skills in Radius also grant #% reduced Freeze Duration on you",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3474941090",
+      "text": "Small Passive Skills in Radius also grant #% reduced Ignite Duration on you",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1627878766",
+      "text": "Small Passive Skills in Radius also grant #% reduced Shock duration on you",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1316656343",
+      "text": "Small Passive Skills in Radius also grant # to maximum Life",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1294464552",
+      "text": "Small Passive Skills in Radius also grant # to maximum Mana",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1809641701",
+      "text": "Small Passive Skills in Radius also grant #% increased maximum Life",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_1247628870",
+      "text": "Small Passive Skills in Radius also grant #% increased maximum Mana",
+      "enumerateOptions": false
+    }
+  ]
+}

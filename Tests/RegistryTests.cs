@@ -1,5 +1,6 @@
 using ItemPrices.Items;
 using ItemPrices.QueryBuilder;
+using ItemPrices.Services;
 
 namespace ItemPrices.Tests;
 
@@ -15,8 +16,13 @@ public class RegistryTests
 
         var dragonfang = configs.SingleOrDefault(c => c.Name == "Replica Dragonfang");
         Assert.NotNull(dragonfang);
-        Assert.Equal(280, dragonfang!.Patterns.Length);
+        Assert.Equal(287, dragonfang!.Patterns.Length);
         Assert.Contains(dragonfang.Patterns, p => p.Text.Contains("Fireball"));
+
+        // Real Dragonfangs carry indexable_skill_N (verified on live listings 2026-11-11). Raise Zombie and
+        // Raise Spectre also exist as look-alike stats (stat_2739830820 / stat_3235814433) with the same
+        // text, which match no Dragonfang, so a pattern on one of those silently never finds anything.
+        Assert.All(dragonfang.Patterns, p => Assert.StartsWith("explicit.indexable_skill_", p.StatId));
 
         var megalomaniac = configs.SingleOrDefault(c => c.Name == "Megalomaniac");
         Assert.NotNull(megalomaniac);
@@ -59,6 +65,25 @@ public class RegistryTests
         Assert.Equal(5, thread.Patterns.Length);
         Assert.Equal("explicit.stat_3642528642|1", thread.Patterns[0].StatId);
         Assert.False(thread.Patterns[0].EnumerateOptions);
+    }
+
+    [Fact]
+    public void Split_Personality_rolls_two_of_nine_generic_mods_and_is_searched_by_name()
+    {
+        var split = JsonItemRegistry.Load(GameVersion.Poe1).Single(c => c.Name == "Split Personality");
+
+        // Two of nine mods per jewel (verified on 100 live Covens listings 2026-11-15): 36 combinations.
+        Assert.Equal(2, split.ModsPerItem);
+        Assert.True(split.PricedByCombination);
+        Assert.Equal(9, split.Patterns.Length);
+        Assert.Equal(9, split.Patterns.Select(p => p.StatId).Distinct().Count());
+        Assert.Equal(36, SearchService.CombinationCount(split));
+
+        // "+5 to maximum Life" etc. are on countless items, so the query needs the unique's name.
+        Assert.Equal("Split Personality", split.Constraints.Name);
+        Assert.Equal("Crimson Jewel", split.Constraints.Type);
+        Assert.Equal(Rarity.Unique, split.Constraints.Rarity);
+        Assert.Contains(split.Patterns, p => p.StatId == "explicit.stat_328541901" && p.Text == "+5 to Intelligence");
     }
 
     [Fact]

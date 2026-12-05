@@ -1,0 +1,24 @@
+{
+  "name": "Heroic Tragedy",
+  "version": "Poe2",
+  "constraints": {
+    "rarity": "Unique"
+  },
+  "patterns": [
+    {
+      "statId": "explicit.stat_3418580811|21",
+      "text": "Remembrancing # songworthy deeds by the line of Vorana Passives in radius are Conquered by the Kalguur",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3418580811|22",
+      "text": "Remembrancing # songworthy deeds by the line of Medved Passives in radius are Conquered by the Kalguur",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.stat_3418580811|23",
+      "text": "Remembrancing # songworthy deeds by the line of Olroth Passives in radius are Conquered by the Kalguur",
+      "enumerateOptions": false
+    }
+  ]
+}

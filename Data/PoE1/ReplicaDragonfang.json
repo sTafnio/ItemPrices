@@ -82,7 +82,7 @@
       "enumerateOptions": false
     },
     {
-      "statId": "explicit.stat_2739830820",
+      "statId": "explicit.indexable_skill_16",
       "text": "+# to Level of all Raise Zombie Gems",
       "enumerateOptions": false
     },
@@ -147,7 +147,7 @@
       "enumerateOptions": false
     },
     {
-      "statId": "explicit.stat_3235814433",
+      "statId": "explicit.indexable_skill_29",
       "text": "+# to Level of all Raise Spectre Gems",
       "enumerateOptions": false
     },
@@ -434,6 +434,11 @@
     {
       "statId": "explicit.indexable_skill_86",
       "text": "+# to Level of all Incinerate Gems",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.indexable_skill_87",
+      "text": "+# to Level of all Cyclone Gems",
       "enumerateOptions": false
     },
     {
@@ -793,7 +798,7 @@
     },
     {
       "statId": "explicit.indexable_skill_159",
-      "text": "+# to Level of all Dark Pact Gems",
+      "text": "+# to Level of all Dark Bargain Gems",
       "enumerateOptions": false
     },
     {
@@ -1404,6 +1409,36 @@
     {
       "statId": "explicit.indexable_skill_281",
       "text": "+# to Level of all Thunderstorm Gems",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.indexable_skill_282",
+      "text": "+# to Level of all Kinetic Fusillade Gems",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.indexable_skill_283",
+      "text": "+# to Level of all Holy Hammers Gems",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.indexable_skill_284",
+      "text": "+# to Level of all Shield of Light Gems",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.indexable_skill_285",
+      "text": "+# to Level of all Holy Strike Gems",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.indexable_skill_286",
+      "text": "+# to Level of all Divine Blast Gems",
+      "enumerateOptions": false
+    },
+    {
+      "statId": "explicit.indexable_skill_287",
+      "text": "+# to Level of all Mana-Infused Staff Gems",
       "enumerateOptions": false
     }
   ]
